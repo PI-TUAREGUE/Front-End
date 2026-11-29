@@ -203,16 +203,17 @@ class _CreateEmployeeModalState extends State<CreateEmployeeModal> {
                 keyboardType: TextInputType.emailAddress,
                 style: const TextStyle(color: Colors.white),
                 decoration: _inputDecoration(
-                  label: 'E-mail (@tuaregue.com)',
-                  hint: 'Ex: wendel@tuaregue.com',
+                  label: 'E-mail',
+                  hint: 'Ex: colaborador@email.com',
                   icon: Icons.email_outlined,
                 ),
                 validator: (val) {
                   if (val == null || val.trim().isEmpty) {
                     return 'Informe o e-mail';
                   }
-                  if (!val.trim().endsWith('@tuaregue.com')) {
-                    return 'O e-mail deve terminar com @tuaregue.com';
+                  final email = val.trim();
+                  if (!RegExp(r'^[^@]+@[^@]+\.[^@]+$').hasMatch(email)) {
+                    return 'Informe um e-mail válido';
                   }
                   return null;
                 },
