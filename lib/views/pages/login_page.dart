@@ -146,7 +146,7 @@ class _LoginPageState extends State<LoginPage> {
         ),
         AuthTextField(
           label: 'Email',
-          hint: 'colaborador@tuaregue.com',
+          hint: 'colaborador@email.com',
           icon: Icons.mail_rounded,
           controller: _loginEmailController,
           keyboardType: TextInputType.emailAddress,
@@ -194,7 +194,7 @@ class _LoginPageState extends State<LoginPage> {
         ),
         AuthTextField(
           label: 'Email',
-          hint: 'colaborador@tuaregue.com',
+          hint: 'colaborador@email.com',
           icon: Icons.mail_rounded,
           controller: _forgotEmailController,
           keyboardType: TextInputType.emailAddress,
