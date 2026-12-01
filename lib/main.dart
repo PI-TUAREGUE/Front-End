@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'core/theme/app_theme.dart';
+import 'core/theme/theme_controller.dart';
 import 'data/repositories/auth_repository.dart';
 import 'views/pages/login_page.dart';
 import 'views/pages/main_navigation_page.dart';
@@ -7,6 +9,7 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final authRepository = AuthRepository();
   final isLoggedIn = await authRepository.isLoggedIn();
+  await ThemeController.instance.loadTheme();
 
   runApp(MyApp(isLoggedIn: isLoggedIn));
 }
@@ -18,13 +21,18 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      title: 'Agendamento Automotivo',
-      theme: ThemeData.dark().copyWith(
-        scaffoldBackgroundColor: const Color(0xFF000000),
-      ),
-      home: isLoggedIn ? const MainNavigationPage() : const LoginPage(),
+    return ValueListenableBuilder<ThemeMode>(
+      valueListenable: ThemeController.instance,
+      builder: (context, themeMode, _) {
+        return MaterialApp(
+          debugShowCheckedModeBanner: false,
+          title: 'Agendamento Automotivo',
+          theme: AppTheme.light,
+          darkTheme: AppTheme.dark,
+          themeMode: themeMode,
+          home: isLoggedIn ? const MainNavigationPage() : const LoginPage(),
+        );
+      },
     );
   }
 }
