@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/theme/app_colors.dart';
 import '../../data/repositories/auth_repository.dart';
 import '../../data/repositories/service_repository.dart';
 import '../../models/service.dart';
@@ -108,6 +109,8 @@ class _ServiceDetailsPageState extends State<ServiceDetailsPage> {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.appColors;
+
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, result) {
@@ -115,7 +118,7 @@ class _ServiceDetailsPageState extends State<ServiceDetailsPage> {
         _handleBack();
       },
       child: Scaffold(
-        backgroundColor: Colors.black,
+        backgroundColor: colors.background,
         body: SingleChildScrollView(
           physics: const BouncingScrollPhysics(),
           child: Column(
@@ -129,10 +132,10 @@ class _ServiceDetailsPageState extends State<ServiceDetailsPage> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
+                    Text(
                       'Informações gerais:',
                       style: TextStyle(
-                        color: Colors.white,
+                        color: colors.textPrimary,
                         fontSize: 20,
                         fontWeight: FontWeight.bold,
                       ),
