@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/theme/app_colors.dart';
 import '../../../models/service.dart';
 
 class AppointmentServicesSection extends StatelessWidget {
@@ -32,6 +33,8 @@ class AppointmentServicesSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.appColors;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -39,11 +42,11 @@ class AppointmentServicesSection extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            const Flexible(
+            Flexible(
               child: Text(
                 'Serviços selecionados:',
                 style: TextStyle(
-                  color: Colors.white,
+                  color: colors.textPrimary,
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
                 ),
@@ -53,16 +56,16 @@ class AppointmentServicesSection extends StatelessWidget {
             Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Icon(
+                Icon(
                   Icons.handyman_outlined,
                   size: 15,
-                  color: Colors.white54,
+                  color: colors.textMuted,
                 ),
                 const SizedBox(width: 4),
                 Text(
                   '${services.length} ${services.length == 1 ? "Serviço" : "Serviços"}',
-                  style: const TextStyle(
-                    color: Colors.white54,
+                  style: TextStyle(
+                    color: colors.textMuted,
                     fontSize: 12,
                   ),
                 ),
@@ -72,9 +75,9 @@ class AppointmentServicesSection extends StatelessWidget {
         ),
         const SizedBox(height: 14),
         if (services.isEmpty) ...[
-          const Text(
+          Text(
             'Nenhum serviço vinculado.',
-            style: TextStyle(color: Colors.white54),
+            style: TextStyle(color: colors.textMuted),
           ),
         ] else ...[
           SingleChildScrollView(
@@ -91,10 +94,10 @@ class AppointmentServicesSection extends StatelessWidget {
                     vertical: 8,
                   ),
                   decoration: BoxDecoration(
-                    color: const Color(0xFF1E1E22),
+                    color: colors.surfaceElevated,
                     borderRadius: BorderRadius.circular(10),
                     border: Border.all(
-                      color: const Color(0xFFFF7A00),
+                      color: colors.primary,
                       width: 1.2,
                     ),
                   ),
@@ -104,7 +107,7 @@ class AppointmentServicesSection extends StatelessWidget {
                     children: [
                       Icon(
                         _getServiceIcon(service.name),
-                        color: const Color(0xFFFF7A00),
+                        color: colors.primary,
                         size: 32,
                       ),
                       const SizedBox(height: 6),
@@ -113,8 +116,8 @@ class AppointmentServicesSection extends StatelessWidget {
                         textAlign: TextAlign.center,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          color: Colors.white,
+                        style: TextStyle(
+                          color: colors.textPrimary,
                           fontSize: 11,
                           fontWeight: FontWeight.bold,
                           height: 1.2,

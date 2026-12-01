@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/theme/app_colors.dart';
 import '../../models/employee.dart';
 import '../../viewmodels/employee_viewmodel.dart';
 
@@ -69,13 +70,14 @@ class _EmployeeDetailsPageState extends State<EmployeeDetailsPage> {
   }
 
   Widget _buildInfoRow({required String label, required String value}) {
+    final colors = context.appColors;
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Text(
           label,
-          style: const TextStyle(
-            color: Colors.white60,
+          style: TextStyle(
+            color: colors.textLabel,
             fontSize: 14,
           ),
         ),
@@ -84,8 +86,8 @@ class _EmployeeDetailsPageState extends State<EmployeeDetailsPage> {
           child: Text(
             value,
             textAlign: TextAlign.end,
-            style: const TextStyle(
-              color: Colors.white,
+            style: TextStyle(
+              color: colors.textPrimary,
               fontSize: 15,
               fontWeight: FontWeight.w600,
             ),
@@ -96,14 +98,15 @@ class _EmployeeDetailsPageState extends State<EmployeeDetailsPage> {
   }
 
   Widget _buildRolesRow() {
+    final colors = context.appColors;
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        const Text(
+        Text(
           'Cargos',
           style: TextStyle(
-            color: Colors.white60,
+            color: colors.textLabel,
             fontSize: 14,
           ),
         ),
@@ -117,7 +120,7 @@ class _EmployeeDetailsPageState extends State<EmployeeDetailsPage> {
               return Container(
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFFF7A00),
+                  color: colors.primary,
                   borderRadius: BorderRadius.circular(6),
                 ),
                 child: Text(
@@ -137,25 +140,26 @@ class _EmployeeDetailsPageState extends State<EmployeeDetailsPage> {
   }
 
   Widget _buildStatusRow() {
+    final colors = context.appColors;
     final isActive = _currentStatus == EmployeeStatus.active;
-    final statusColor = isActive ? const Color(0xFF2EBD59) : const Color(0xFFFF7A00);
+    final statusColor = isActive ? const Color(0xFF2EBD59) : colors.primary;
 
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        const Text(
+        Text(
           'Status',
           style: TextStyle(
-            color: Colors.white60,
+            color: colors.textLabel,
             fontSize: 14,
           ),
         ),
         PopupMenuButton<EmployeeStatus>(
           initialValue: _currentStatus,
-          color: const Color(0xFF28282B),
+          color: colors.card,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(10),
-            side: const BorderSide(color: Colors.white12),
+            side: BorderSide(color: colors.divider),
           ),
           onSelected: _onStatusChanged,
           itemBuilder: (context) => [
@@ -172,10 +176,10 @@ class _EmployeeDetailsPageState extends State<EmployeeDetailsPage> {
                     ),
                   ),
                   const SizedBox(width: 10),
-                  const Text(
+                  Text(
                     'Ativo',
                     style: TextStyle(
-                      color: Colors.white,
+                      color: colors.textPrimary,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
@@ -189,16 +193,16 @@ class _EmployeeDetailsPageState extends State<EmployeeDetailsPage> {
                   Container(
                     width: 10,
                     height: 10,
-                    decoration: const BoxDecoration(
-                      color: Color(0xFFFF7A00),
+                    decoration: BoxDecoration(
+                      color: colors.primary,
                       shape: BoxShape.circle,
                     ),
                   ),
                   const SizedBox(width: 10),
-                  const Text(
+                  Text(
                     'Inativo',
                     style: TextStyle(
-                      color: Colors.white,
+                      color: colors.textPrimary,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
@@ -250,8 +254,11 @@ class _EmployeeDetailsPageState extends State<EmployeeDetailsPage> {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.appColors;
+    final isDark = context.isDarkTheme;
+
     return Scaffold(
-      backgroundColor: const Color(0xFF000000),
+      backgroundColor: colors.background,
       body: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -279,12 +286,19 @@ class _EmployeeDetailsPageState extends State<EmployeeDetailsPage> {
                       gradient: LinearGradient(
                         begin: Alignment.topCenter,
                         end: Alignment.bottomCenter,
-                        colors: [
-                          const Color(0x80000000),
-                          const Color(0x33000000),
-                          const Color(0xD9000000),
-                          const Color(0xFF000000),
-                        ],
+                        colors: isDark
+                            ? [
+                                const Color(0x80000000),
+                                const Color(0x33000000),
+                                const Color(0xD9000000),
+                                colors.background,
+                              ]
+                            : [
+                                const Color(0x80000000),
+                                const Color(0x1A000000),
+                                colors.background.withValues(alpha: 0.78),
+                                colors.background,
+                              ],
                         stops: const [0.0, 0.35, 0.75, 1.0],
                       ),
                     ),
@@ -354,10 +368,10 @@ class _EmployeeDetailsPageState extends State<EmployeeDetailsPage> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
+                  Text(
                     'Informações gerais:',
                     style: TextStyle(
-                      color: Colors.white,
+                      color: colors.textPrimary,
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
                     ),
@@ -369,8 +383,9 @@ class _EmployeeDetailsPageState extends State<EmployeeDetailsPage> {
                       vertical: 14,
                     ),
                     decoration: BoxDecoration(
-                      color: const Color(0xFF1E1E22),
+                      color: colors.surfaceElevated,
                       borderRadius: BorderRadius.circular(16),
+                      border: Border.all(color: colors.cardBorder),
                     ),
                     child: Column(
                       children: [
@@ -378,8 +393,8 @@ class _EmployeeDetailsPageState extends State<EmployeeDetailsPage> {
                           label: 'Nome',
                           value: _employee.name,
                         ),
-                        const Divider(
-                          color: Colors.white12,
+                        Divider(
+                          color: colors.divider,
                           height: 26,
                           thickness: 1,
                         ),
@@ -387,14 +402,14 @@ class _EmployeeDetailsPageState extends State<EmployeeDetailsPage> {
                           label: 'CPF',
                           value: _employee.formattedCpf,
                         ),
-                        const Divider(
-                          color: Colors.white12,
+                        Divider(
+                          color: colors.divider,
                           height: 26,
                           thickness: 1,
                         ),
                         _buildRolesRow(),
-                        const Divider(
-                          color: Colors.white12,
+                        Divider(
+                          color: colors.divider,
                           height: 26,
                           thickness: 1,
                         ),

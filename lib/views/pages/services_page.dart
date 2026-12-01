@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/theme/app_colors.dart';
 import '../../data/repositories/auth_repository.dart';
 import '../../models/service.dart';
 import '../../viewmodels/service_viewmodel.dart';
@@ -111,12 +112,14 @@ class _ServicesPageState extends State<ServicesPage> {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.appColors;
+
     return Scaffold(
-      backgroundColor: const Color(0xFF000000),
+      backgroundColor: colors.background,
       body: SafeArea(
         child: RefreshIndicator(
-          color: const Color(0xFFFF7A00),
-          backgroundColor: const Color(0xFF141416),
+          color: colors.primary,
+          backgroundColor: colors.surface,
           onRefresh: () => _viewModel.loadServices(),
           child: ListenableBuilder(
             listenable: _viewModel,
@@ -136,11 +139,11 @@ class _ServicesPageState extends State<ServicesPage> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     const SizedBox(height: 8),
-                    const Center(
+                    Center(
                       child: Text(
                         'Lista de Serviços',
                         style: TextStyle(
-                          color: Colors.white,
+                          color: colors.textPrimary,
                           fontSize: 22,
                           fontWeight: FontWeight.bold,
                         ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/theme/app_colors.dart';
 import '../../../models/service.dart';
 
 class ServiceCard extends StatelessWidget {
@@ -13,6 +14,7 @@ class ServiceCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.appColors;
     final isActive = service.status == ServiceStatus.active;
     final displayName = service.createdByName ?? 'Não encontrado';
 
@@ -21,8 +23,9 @@ class ServiceCard extends StatelessWidget {
       borderRadius: BorderRadius.circular(16),
       child: Container(
         decoration: BoxDecoration(
-          color: const Color(0xFF28282B),
+          color: colors.card,
           borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: colors.cardBorder),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -35,8 +38,8 @@ class ServiceCard extends StatelessWidget {
                   Text(
                     service.name,
                     textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      color: Colors.white,
+                    style: TextStyle(
+                      color: colors.textPrimary,
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
                     ),
@@ -47,10 +50,10 @@ class ServiceCard extends StatelessWidget {
                       Expanded(
                         child: Row(
                           children: [
-                            const Icon(
+                            Icon(
                               Icons.person_outline,
                               size: 16,
-                              color: Colors.white,
+                              color: colors.textPrimary,
                             ),
                             const SizedBox(width: 6),
                             Expanded(
@@ -58,8 +61,8 @@ class ServiceCard extends StatelessWidget {
                                 displayName,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
-                                style: const TextStyle(
-                                  color: Colors.white,
+                                style: TextStyle(
+                                  color: colors.textPrimary,
                                   fontSize: 12,
                                   fontWeight: FontWeight.w500,
                                 ),
@@ -72,16 +75,16 @@ class ServiceCard extends StatelessWidget {
                       Expanded(
                         child: Row(
                           children: [
-                            const Icon(
+                            Icon(
                               Icons.add_box_outlined,
                               size: 16,
-                              color: Colors.white,
+                              color: colors.textPrimary,
                             ),
                             const SizedBox(width: 6),
                             Text(
                               service.formattedCreatedAt,
-                              style: const TextStyle(
-                                color: Colors.white,
+                              style: TextStyle(
+                                color: colors.textPrimary,
                                 fontSize: 12,
                                 fontWeight: FontWeight.w500,
                               ),
@@ -97,10 +100,10 @@ class ServiceCard extends StatelessWidget {
                       Expanded(
                         child: Row(
                           children: [
-                            const Icon(
+                            Icon(
                               Icons.tag,
                               size: 16,
-                              color: Colors.white,
+                              color: colors.textPrimary,
                             ),
                             const SizedBox(width: 6),
                             Expanded(
@@ -108,8 +111,8 @@ class ServiceCard extends StatelessWidget {
                                 service.code,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
-                                style: const TextStyle(
-                                  color: Colors.white,
+                                style: TextStyle(
+                                  color: colors.textPrimary,
                                   fontSize: 12,
                                   fontWeight: FontWeight.w500,
                                 ),
@@ -122,16 +125,16 @@ class ServiceCard extends StatelessWidget {
                       Expanded(
                         child: Row(
                           children: [
-                            const Icon(
+                            Icon(
                               Icons.edit_outlined,
                               size: 16,
-                              color: Colors.white,
+                              color: colors.textPrimary,
                             ),
                             const SizedBox(width: 6),
                             Text(
                               service.formattedUpdatedAt,
-                              style: const TextStyle(
-                                color: Colors.white,
+                              style: TextStyle(
+                                color: colors.textPrimary,
                                 fontSize: 12,
                                 fontWeight: FontWeight.w500,
                               ),

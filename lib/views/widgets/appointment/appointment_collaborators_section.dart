@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/theme/app_colors.dart';
 import '../../../models/employee.dart';
 
 class AppointmentCollaboratorsSection extends StatelessWidget {
@@ -9,19 +10,21 @@ class AppointmentCollaboratorsSection extends StatelessWidget {
     required this.employees,
   });
 
-  Widget _buildCollaboratorFallback() {
+  Widget _buildCollaboratorFallback(AppColors colors) {
     return Container(
-      color: const Color(0xFF1E1E22),
-      child: const Icon(
+      color: colors.surfaceElevated,
+      child: Icon(
         Icons.person,
         size: 38,
-        color: Color(0xFFFF7A00),
+        color: colors.primary,
       ),
     );
   }
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.appColors;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -29,11 +32,11 @@ class AppointmentCollaboratorsSection extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            const Flexible(
+            Flexible(
               child: Text(
                 'Colaboradores:',
                 style: TextStyle(
-                  color: Colors.white,
+                  color: colors.textPrimary,
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
                 ),
@@ -43,16 +46,16 @@ class AppointmentCollaboratorsSection extends StatelessWidget {
             Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Icon(
+                Icon(
                   Icons.people_outline,
                   size: 15,
-                  color: Colors.white54,
+                  color: colors.textMuted,
                 ),
                 const SizedBox(width: 4),
                 Text(
                   '${employees.length} ${employees.length == 1 ? "Colaborador" : "Colaboradores"}',
-                  style: const TextStyle(
-                    color: Colors.white54,
+                  style: TextStyle(
+                    color: colors.textMuted,
                     fontSize: 12,
                   ),
                 ),
@@ -62,9 +65,9 @@ class AppointmentCollaboratorsSection extends StatelessWidget {
         ),
         const SizedBox(height: 14),
         if (employees.isEmpty) ...[
-          const Text(
+          Text(
             'Nenhum colaborador atribuído.',
-            style: TextStyle(color: Colors.white54),
+            style: TextStyle(color: colors.textMuted),
           ),
         ] else ...[
           SingleChildScrollView(
@@ -82,7 +85,7 @@ class AppointmentCollaboratorsSection extends StatelessWidget {
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
                           border: Border.all(
-                            color: const Color(0xFF28282B),
+                            color: colors.borderSubtle,
                             width: 2,
                           ),
                         ),
@@ -94,9 +97,9 @@ class AppointmentCollaboratorsSection extends StatelessWidget {
                                   fit: BoxFit.cover,
                                   errorBuilder:
                                       (context, error, stackTrace) =>
-                                          _buildCollaboratorFallback(),
+                                          _buildCollaboratorFallback(colors),
                                 )
-                              : _buildCollaboratorFallback(),
+                              : _buildCollaboratorFallback(colors),
                         ),
                       ),
                       const SizedBox(height: 8),
@@ -107,8 +110,8 @@ class AppointmentCollaboratorsSection extends StatelessWidget {
                           textAlign: TextAlign.center,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                            color: Colors.white,
+                          style: TextStyle(
+                            color: colors.textPrimary,
                             fontSize: 12,
                             fontWeight: FontWeight.w500,
                           ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/theme/app_colors.dart';
 import '../../../viewmodels/service_viewmodel.dart';
 
 class CreateServiceModal extends StatefulWidget {
@@ -77,6 +78,9 @@ class _CreateServiceModalState extends State<CreateServiceModal> {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.appColors;
+    final isDark = context.isDarkTheme;
+
     return Container(
       padding: EdgeInsets.only(
         left: 20,
@@ -84,9 +88,9 @@ class _CreateServiceModalState extends State<CreateServiceModal> {
         top: 20,
         bottom: MediaQuery.of(context).viewInsets.bottom + 24,
       ),
-      decoration: const BoxDecoration(
-        color: Color(0xFF141416),
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      decoration: BoxDecoration(
+        color: colors.surface,
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
       ),
       child: Form(
         key: _formKey,
@@ -99,17 +103,17 @@ class _CreateServiceModalState extends State<CreateServiceModal> {
                 width: 40,
                 height: 4,
                 decoration: BoxDecoration(
-                  color: Colors.white24,
+                  color: colors.dragHandle,
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
             ),
             const SizedBox(height: 16),
-            const Text(
+            Text(
               'Novo Serviço',
               textAlign: TextAlign.center,
               style: TextStyle(
-                color: Colors.white,
+                color: colors.textPrimary,
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
               ),
@@ -118,22 +122,22 @@ class _CreateServiceModalState extends State<CreateServiceModal> {
             TextFormField(
               controller: _nameController,
               autofocus: true,
-              style: const TextStyle(color: Colors.white),
+              style: TextStyle(color: colors.textPrimary),
               decoration: InputDecoration(
                 labelText: 'Nome do serviço',
-                labelStyle: const TextStyle(color: Colors.white70),
+                labelStyle: TextStyle(color: colors.textSecondary),
                 hintText: 'Ex: Troca de pastilhas de freio',
-                hintStyle: const TextStyle(color: Colors.white30),
+                hintStyle: TextStyle(color: colors.textHint),
                 filled: true,
-                fillColor: const Color(0xFF28282B),
-                prefixIcon: const Icon(Icons.build_outlined, color: Color(0xFFFF7A00)),
+                fillColor: isDark ? colors.card : colors.cardMuted,
+                prefixIcon: Icon(Icons.build_outlined, color: colors.primary),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
                   borderSide: BorderSide.none,
                 ),
                 focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
-                  borderSide: const BorderSide(color: Color(0xFFFF7A00)),
+                  borderSide: BorderSide(color: colors.primary),
                 ),
               ),
               validator: (val) {
@@ -154,26 +158,26 @@ class _CreateServiceModalState extends State<CreateServiceModal> {
                   vertical: 10,
                 ),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF381E1E),
+                  color: colors.errorSurface,
                   borderRadius: BorderRadius.circular(10),
                   border: Border.all(
-                    color: const Color(0xFFFF5252),
+                    color: colors.errorBorder,
                     width: 1,
                   ),
                 ),
                 child: Row(
                   children: [
-                    const Icon(
+                    Icon(
                       Icons.error_outline,
-                      color: Color(0xFFFF5252),
+                      color: colors.errorBorder,
                       size: 20,
                     ),
                     const SizedBox(width: 10),
                     Expanded(
                       child: Text(
                         _localError!,
-                        style: const TextStyle(
-                          color: Colors.white,
+                        style: TextStyle(
+                          color: colors.errorText,
                           fontSize: 13,
                           fontWeight: FontWeight.w500,
                         ),

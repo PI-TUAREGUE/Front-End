@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/theme/app_colors.dart';
 import '../../../models/invitation.dart';
 import '../../../viewmodels/invitation_viewmodel.dart';
 
@@ -20,7 +21,7 @@ class InvitationsModal extends StatelessWidget {
     invitationViewModel.loadMyInvitations();
     return showModalBottomSheet(
       context: context,
-      backgroundColor: const Color(0xFF1E1E22),
+      backgroundColor: context.appColors.surfaceElevated,
       isScrollControlled: true,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
@@ -34,6 +35,8 @@ class InvitationsModal extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.appColors;
+
     return SafeArea(
       child: Padding(
         padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
@@ -46,7 +49,7 @@ class InvitationsModal extends StatelessWidget {
                 width: 40,
                 height: 4,
                 decoration: BoxDecoration(
-                  color: Colors.white24,
+                  color: colors.dragHandle,
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
@@ -55,16 +58,16 @@ class InvitationsModal extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Text(
+                Text(
                   'Convites Recebidos',
                   style: TextStyle(
-                    color: Colors.white,
+                    color: colors.textPrimary,
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
                 IconButton(
-                  icon: const Icon(Icons.close, color: Colors.white54, size: 20),
+                  icon: Icon(Icons.close, color: colors.textMuted, size: 20),
                   onPressed: () => Navigator.pop(context),
                 ),
               ],
@@ -74,11 +77,11 @@ class InvitationsModal extends StatelessWidget {
               listenable: invitationViewModel,
               builder: (context, _) {
                 if (invitationViewModel.isLoading) {
-                  return const Padding(
-                    padding: EdgeInsets.symmetric(vertical: 40),
+                  return Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 40),
                     child: Center(
                       child: CircularProgressIndicator(
-                        color: Color(0xFFFF7A00),
+                        color: colors.primary,
                       ),
                     ),
                   );
@@ -87,21 +90,21 @@ class InvitationsModal extends StatelessWidget {
                 final invitations = invitationViewModel.invitations;
 
                 if (invitations.isEmpty) {
-                  return const Padding(
-                    padding: EdgeInsets.symmetric(vertical: 40),
+                  return Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 40),
                     child: Center(
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           Icon(
                             Icons.notifications_off_outlined,
-                            color: Colors.white38,
+                            color: colors.iconMuted,
                             size: 40,
                           ),
-                          SizedBox(height: 12),
+                          const SizedBox(height: 12),
                           Text(
                             'Você não possui convites pendentes.',
-                            style: TextStyle(color: Colors.white54, fontSize: 14),
+                            style: TextStyle(color: colors.textMuted, fontSize: 14),
                           ),
                         ],
                       ),
@@ -122,8 +125,9 @@ class InvitationsModal extends StatelessWidget {
                       return Container(
                         padding: const EdgeInsets.all(16),
                         decoration: BoxDecoration(
-                          color: const Color(0xFF28282B),
+                          color: colors.card,
                           borderRadius: BorderRadius.circular(16),
+                          border: Border.all(color: colors.cardBorder),
                         ),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -133,12 +137,12 @@ class InvitationsModal extends StatelessWidget {
                                 Container(
                                   padding: const EdgeInsets.all(8),
                                   decoration: BoxDecoration(
-                                    color: const Color(0xFFFF7A00).withValues(alpha: 0.15),
+                                    color: colors.primary.withValues(alpha: 0.15),
                                     shape: BoxShape.circle,
                                   ),
-                                  child: const Icon(
+                                  child: Icon(
                                     Icons.group_add_outlined,
-                                    color: Color(0xFFFF7A00),
+                                    color: colors.primary,
                                     size: 18,
                                   ),
                                 ),
@@ -147,10 +151,10 @@ class InvitationsModal extends StatelessWidget {
                                   child: Column(
                                     crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
-                                      const Text(
+                                      Text(
                                         'Convite de Equipe',
                                         style: TextStyle(
-                                          color: Colors.white,
+                                          color: colors.textPrimary,
                                           fontSize: 15,
                                           fontWeight: FontWeight.bold,
                                         ),
@@ -158,8 +162,8 @@ class InvitationsModal extends StatelessWidget {
                                       const SizedBox(height: 2),
                                       Text(
                                         'Agendamento #${item.schedulingId.substring(0, item.schedulingId.length.clamp(0, 8))}',
-                                        style: const TextStyle(
-                                          color: Colors.white54,
+                                        style: TextStyle(
+                                          color: colors.textMuted,
                                           fontSize: 12,
                                         ),
                                       ),

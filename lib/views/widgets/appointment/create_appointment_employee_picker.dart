@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/theme/app_colors.dart';
 import '../../../models/employee.dart';
 import '../../../viewmodels/employee_viewmodel.dart';
 
@@ -18,13 +19,16 @@ class CreateAppointmentEmployeePicker extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.appColors;
+    final isDark = context.isDarkTheme;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
+        Text(
           'Convidar outros mecânicos',
           style: TextStyle(
-            color: Colors.white,
+            color: colors.textPrimary,
             fontSize: 14,
             fontWeight: FontWeight.w600,
           ),
@@ -34,8 +38,8 @@ class CreateAppointmentEmployeePicker extends StatelessWidget {
           listenable: employeeViewModel,
           builder: (context, _) {
             if (employeeViewModel.isLoading) {
-              return const Center(
-                child: CircularProgressIndicator(color: Color(0xFFFF7A00)),
+              return Center(
+                child: CircularProgressIndicator(color: colors.primary),
               );
             }
 
@@ -46,9 +50,9 @@ class CreateAppointmentEmployeePicker extends StatelessWidget {
                 .toList();
 
             if (employees.isEmpty) {
-              return const Text(
+              return Text(
                 'Nenhum outro mecânico ativo disponível para convidar.',
-                style: TextStyle(color: Colors.white54, fontSize: 13),
+                style: TextStyle(color: colors.textMuted, fontSize: 13),
               );
             }
 
@@ -60,10 +64,12 @@ class CreateAppointmentEmployeePicker extends StatelessWidget {
                 return FilterChip(
                   selected: isSelected,
                   label: Text(e.name),
-                  selectedColor: const Color(0xFFFF7A00),
-                  backgroundColor: const Color(0xFF28282B),
+                  selectedColor: colors.primary,
+                  backgroundColor: isDark ? colors.card : colors.cardMuted,
                   labelStyle: TextStyle(
-                    color: isSelected ? Colors.black : Colors.white,
+                    color: isSelected
+                        ? (isDark ? Colors.black : Colors.white)
+                        : colors.textPrimary,
                     fontWeight:
                         isSelected ? FontWeight.bold : FontWeight.normal,
                   ),

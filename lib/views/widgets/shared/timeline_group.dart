@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/theme/app_colors.dart';
 
 class TimelineGroup extends StatelessWidget {
   final String title;
@@ -14,13 +15,15 @@ class TimelineGroup extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.appColors;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
           title,
-          style: const TextStyle(
-            color: Colors.white70,
+          style: TextStyle(
+            color: colors.textSecondary,
             fontSize: 14,
             fontWeight: FontWeight.w500,
           ),
@@ -34,7 +37,7 @@ class TimelineGroup extends StatelessWidget {
                 margin: const EdgeInsets.only(left: 6, right: 16),
                 width: 2,
                 decoration: BoxDecoration(
-                  color: const Color(0xFFE59828),
+                  color: colors.timelineLine,
                   borderRadius: BorderRadius.circular(1),
                 ),
               ),
@@ -56,8 +59,8 @@ class TimelineGroup extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             closingTitle!,
-            style: const TextStyle(
-              color: Colors.white70,
+            style: TextStyle(
+              color: colors.textSecondary,
               fontSize: 14,
               fontWeight: FontWeight.w500,
             ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/theme/app_colors.dart';
 import '../../../models/service.dart';
 import '../../../viewmodels/service_viewmodel.dart';
 
@@ -16,13 +17,16 @@ class CreateAppointmentServicesPicker extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.appColors;
+    final isDark = context.isDarkTheme;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
+        Text(
           'Serviços',
           style: TextStyle(
-            color: Colors.white,
+            color: colors.textPrimary,
             fontSize: 14,
             fontWeight: FontWeight.w600,
           ),
@@ -32,8 +36,8 @@ class CreateAppointmentServicesPicker extends StatelessWidget {
           listenable: serviceViewModel,
           builder: (context, _) {
             if (serviceViewModel.isLoading) {
-              return const Center(
-                child: CircularProgressIndicator(color: Color(0xFFFF7A00)),
+              return Center(
+                child: CircularProgressIndicator(color: colors.primary),
               );
             }
 
@@ -42,9 +46,9 @@ class CreateAppointmentServicesPicker extends StatelessWidget {
                 .toList();
 
             if (services.isEmpty) {
-              return const Text(
+              return Text(
                 'Nenhum serviço ativo disponível no momento.',
-                style: TextStyle(color: Colors.white54, fontSize: 13),
+                style: TextStyle(color: colors.textMuted, fontSize: 13),
               );
             }
 
@@ -56,10 +60,12 @@ class CreateAppointmentServicesPicker extends StatelessWidget {
                 return FilterChip(
                   selected: isSelected,
                   label: Text(s.name),
-                  selectedColor: const Color(0xFFFF7A00),
-                  backgroundColor: const Color(0xFF28282B),
+                  selectedColor: colors.primary,
+                  backgroundColor: isDark ? colors.card : colors.cardMuted,
                   labelStyle: TextStyle(
-                    color: isSelected ? Colors.black : Colors.white,
+                    color: isSelected
+                        ? (isDark ? Colors.black : Colors.white)
+                        : colors.textPrimary,
                     fontWeight:
                         isSelected ? FontWeight.bold : FontWeight.normal,
                   ),

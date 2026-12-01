@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/theme/app_colors.dart';
 
 class AuthTextField extends StatefulWidget {
   final String label;
@@ -42,14 +43,15 @@ class _AuthTextFieldState extends State<AuthTextField> {
   @override
   Widget build(BuildContext context) {
     final isFocused = _focusNode.hasFocus;
+    final colors = context.appColors;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
           widget.label,
-          style: const TextStyle(
-            color: Colors.white,
+          style: TextStyle(
+            color: colors.textPrimary,
             fontSize: 14,
             fontWeight: FontWeight.w600,
           ),
@@ -60,13 +62,13 @@ class _AuthTextFieldState extends State<AuthTextField> {
           focusNode: _focusNode,
           obscureText: _obscure,
           keyboardType: widget.keyboardType,
-          style: const TextStyle(color: Colors.white, fontSize: 14),
+          style: TextStyle(color: colors.textPrimary, fontSize: 14),
           decoration: InputDecoration(
             hintText: widget.hint,
-            hintStyle: const TextStyle(color: Colors.white30, fontSize: 14),
+            hintStyle: TextStyle(color: colors.textHint, fontSize: 14),
             prefixIcon: Icon(
               widget.icon,
-              color: isFocused ? const Color(0xFFFF7A00) : Colors.white38,
+              color: isFocused ? colors.primary : colors.iconMuted,
               size: 20,
             ),
             suffixIcon: widget.isPassword
@@ -75,22 +77,22 @@ class _AuthTextFieldState extends State<AuthTextField> {
                       _obscure
                           ? Icons.visibility_off_outlined
                           : Icons.visibility_outlined,
-                      color: Colors.white54,
+                      color: colors.textMuted,
                       size: 20,
                     ),
                     onPressed: () => setState(() => _obscure = !_obscure),
                   )
                 : null,
             filled: true,
-            fillColor: const Color(0xFF0F0F0F),
+            fillColor: colors.inputFill,
             contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(30),
-              borderSide: const BorderSide(color: Colors.white24, width: 1.0),
+              borderSide: BorderSide(color: colors.border, width: 1.0),
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(30),
-              borderSide: const BorderSide(color: Color(0xFFFF7A00), width: 1.5),
+              borderSide: BorderSide(color: colors.primary, width: 1.5),
             ),
           ),
         ),

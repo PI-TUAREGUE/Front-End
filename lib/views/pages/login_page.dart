@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/theme/app_colors.dart';
 import '../../viewmodels/auth_viewmodel.dart';
 import '../widgets/auth/auth_button.dart';
 import '../widgets/auth/auth_header.dart';
@@ -104,19 +105,20 @@ class _LoginPageState extends State<LoginPage> {
   }
 
   Widget _buildTitle(String text) {
+    final colors = context.appColors;
     return RichText(
       text: TextSpan(
         text: text,
-        style: const TextStyle(
-          color: Colors.white,
+        style: TextStyle(
+          color: colors.textPrimary,
           fontSize: 26,
           fontWeight: FontWeight.bold,
         ),
-        children: const [
+        children: [
           TextSpan(
             text: '.',
             style: TextStyle(
-              color: Color(0xFFFF7A00),
+              color: colors.primary,
               fontSize: 26,
               fontWeight: FontWeight.bold,
             ),
@@ -127,11 +129,12 @@ class _LoginPageState extends State<LoginPage> {
   }
 
   Widget _buildSubtitle(String text) {
+    final colors = context.appColors;
     return Padding(
       padding: const EdgeInsets.only(top: 8, bottom: 28),
       child: Text(
         text,
-        style: const TextStyle(color: Colors.white60, fontSize: 13, height: 1.4),
+        style: TextStyle(color: colors.textLabel, fontSize: 13, height: 1.4),
       ),
     );
   }
@@ -272,8 +275,10 @@ class _LoginPageState extends State<LoginPage> {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.appColors;
+
     return Scaffold(
-      backgroundColor: const Color(0xFF000000),
+      backgroundColor: colors.background,
       body: ListenableBuilder(
         listenable: _authViewModel,
         builder: (context, _) {

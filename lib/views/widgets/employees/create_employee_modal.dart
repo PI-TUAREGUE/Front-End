@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/theme/app_colors.dart';
 import '../../../models/employee.dart';
 import '../../../viewmodels/employee_viewmodel.dart';
 
@@ -98,16 +99,18 @@ class _CreateEmployeeModalState extends State<CreateEmployeeModal> {
     required String label,
     required String hint,
     required IconData icon,
+    required AppColors colors,
+    required bool isDark,
     Widget? suffixIcon,
   }) {
     return InputDecoration(
       labelText: label,
-      labelStyle: const TextStyle(color: Colors.white70),
+      labelStyle: TextStyle(color: colors.textSecondary),
       hintText: hint,
-      hintStyle: const TextStyle(color: Colors.white30),
+      hintStyle: TextStyle(color: colors.textHint),
       filled: true,
-      fillColor: const Color(0xFF28282B),
-      prefixIcon: Icon(icon, color: const Color(0xFFFF7A00)),
+      fillColor: isDark ? colors.card : colors.cardMuted,
+      prefixIcon: Icon(icon, color: colors.primary),
       suffixIcon: suffixIcon,
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
@@ -115,13 +118,16 @@ class _CreateEmployeeModalState extends State<CreateEmployeeModal> {
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(color: Color(0xFFFF7A00)),
+        borderSide: BorderSide(color: colors.primary),
       ),
     );
   }
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.appColors;
+    final isDark = context.isDarkTheme;
+
     return Container(
       padding: EdgeInsets.only(
         left: 20,
@@ -129,9 +135,9 @@ class _CreateEmployeeModalState extends State<CreateEmployeeModal> {
         top: 20,
         bottom: MediaQuery.of(context).viewInsets.bottom + 24,
       ),
-      decoration: const BoxDecoration(
-        color: Color(0xFF141416),
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      decoration: BoxDecoration(
+        color: colors.surface,
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
       ),
       child: SingleChildScrollView(
         child: Form(
@@ -145,17 +151,17 @@ class _CreateEmployeeModalState extends State<CreateEmployeeModal> {
                   width: 40,
                   height: 4,
                   decoration: BoxDecoration(
-                    color: Colors.white24,
+                    color: colors.dragHandle,
                     borderRadius: BorderRadius.circular(2),
                   ),
                 ),
               ),
               const SizedBox(height: 16),
-              const Text(
+              Text(
                 'Novo Colaborador',
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  color: Colors.white,
+                  color: colors.textPrimary,
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
                 ),
@@ -163,11 +169,13 @@ class _CreateEmployeeModalState extends State<CreateEmployeeModal> {
               const SizedBox(height: 20),
               TextFormField(
                 controller: _nameController,
-                style: const TextStyle(color: Colors.white),
+                style: TextStyle(color: colors.textPrimary),
                 decoration: _inputDecoration(
                   label: 'Nome completo',
                   hint: 'Ex: Wendel Bezerra',
                   icon: Icons.person_outline,
+                  colors: colors,
+                  isDark: isDark,
                 ),
                 validator: (val) {
                   if (val == null || val.trim().isEmpty) {
@@ -183,11 +191,13 @@ class _CreateEmployeeModalState extends State<CreateEmployeeModal> {
               TextFormField(
                 controller: _cpfController,
                 keyboardType: TextInputType.number,
-                style: const TextStyle(color: Colors.white),
+                style: TextStyle(color: colors.textPrimary),
                 decoration: _inputDecoration(
                   label: 'CPF',
                   hint: 'Ex: 000.000.000-00',
                   icon: Icons.tag,
+                  colors: colors,
+                  isDark: isDark,
                 ),
                 validator: (val) {
                   final clean = (val ?? '').replaceAll(RegExp(r'\D'), '');
@@ -201,11 +211,13 @@ class _CreateEmployeeModalState extends State<CreateEmployeeModal> {
               TextFormField(
                 controller: _emailController,
                 keyboardType: TextInputType.emailAddress,
-                style: const TextStyle(color: Colors.white),
+                style: TextStyle(color: colors.textPrimary),
                 decoration: _inputDecoration(
                   label: 'E-mail',
                   hint: 'Ex: colaborador@email.com',
                   icon: Icons.email_outlined,
+                  colors: colors,
+                  isDark: isDark,
                 ),
                 validator: (val) {
                   if (val == null || val.trim().isEmpty) {
@@ -222,17 +234,19 @@ class _CreateEmployeeModalState extends State<CreateEmployeeModal> {
               TextFormField(
                 controller: _passwordController,
                 obscureText: _obscurePassword,
-                style: const TextStyle(color: Colors.white),
+                style: TextStyle(color: colors.textPrimary),
                 decoration: _inputDecoration(
                   label: 'Senha de acesso',
                   hint: 'Mínimo de 8 caracteres',
                   icon: Icons.lock_outline,
+                  colors: colors,
+                  isDark: isDark,
                   suffixIcon: IconButton(
                     icon: Icon(
                       _obscurePassword
                           ? Icons.visibility_outlined
                           : Icons.visibility_off_outlined,
-                      color: Colors.white54,
+                      color: colors.textMuted,
                     ),
                     onPressed: () {
                       setState(() => _obscurePassword = !_obscurePassword);
@@ -250,10 +264,10 @@ class _CreateEmployeeModalState extends State<CreateEmployeeModal> {
                 },
               ),
               const SizedBox(height: 16),
-              const Text(
+              Text(
                 'Cargos / Funções',
                 style: TextStyle(
-                  color: Colors.white70,
+                  color: colors.textSecondary,
                   fontSize: 13,
                   fontWeight: FontWeight.w500,
                 ),
@@ -267,20 +281,18 @@ class _CreateEmployeeModalState extends State<CreateEmployeeModal> {
                     label: Text(
                       role.label,
                       style: TextStyle(
-                        color: isSelected ? Colors.white : Colors.white70,
+                        color: isSelected ? Colors.white : colors.textSecondary,
                         fontWeight:
                             isSelected ? FontWeight.bold : FontWeight.normal,
                       ),
                     ),
                     selected: isSelected,
-                    selectedColor: const Color(0xFFFF7A00),
-                    backgroundColor: const Color(0xFF28282B),
+                    selectedColor: colors.primary,
+                    backgroundColor: isDark ? colors.card : colors.cardMuted,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(16),
                       side: BorderSide(
-                        color: isSelected
-                            ? const Color(0xFFFF7A00)
-                            : Colors.white24,
+                        color: isSelected ? colors.primary : colors.border,
                       ),
                     ),
                     onSelected: (selected) {
@@ -303,26 +315,26 @@ class _CreateEmployeeModalState extends State<CreateEmployeeModal> {
                     vertical: 10,
                   ),
                   decoration: BoxDecoration(
-                    color: const Color(0xFF381E1E),
+                    color: colors.errorSurface,
                     borderRadius: BorderRadius.circular(10),
                     border: Border.all(
-                      color: const Color(0xFFFF5252),
+                      color: colors.errorBorder,
                       width: 1,
                     ),
                   ),
                   child: Row(
                     children: [
-                      const Icon(
+                      Icon(
                         Icons.error_outline,
-                        color: Color(0xFFFF5252),
+                        color: colors.errorBorder,
                         size: 20,
                       ),
                       const SizedBox(width: 10),
                       Expanded(
                         child: Text(
                           _localError!,
-                          style: const TextStyle(
-                            color: Colors.white,
+                          style: TextStyle(
+                            color: colors.errorText,
                             fontSize: 13,
                             fontWeight: FontWeight.w500,
                           ),

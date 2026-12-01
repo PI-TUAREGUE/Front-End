@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/theme/app_colors.dart';
 import '../../../models/employee.dart';
 
 class EmployeeCard extends StatelessWidget {
@@ -13,6 +14,7 @@ class EmployeeCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.appColors;
     final isActive = employee.status == EmployeeStatus.active;
 
     return InkWell(
@@ -20,8 +22,9 @@ class EmployeeCard extends StatelessWidget {
       borderRadius: BorderRadius.circular(16),
       child: Container(
         decoration: BoxDecoration(
-          color: const Color(0xFF28282B),
+          color: colors.card,
           borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: colors.cardBorder),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -34,8 +37,8 @@ class EmployeeCard extends StatelessWidget {
                   Text(
                     employee.name,
                     textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      color: Colors.white,
+                    style: TextStyle(
+                      color: colors.textPrimary,
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
                     ),
@@ -46,16 +49,16 @@ class EmployeeCard extends StatelessWidget {
                       Expanded(
                         child: Row(
                           children: [
-                            const Icon(
+                            Icon(
                               Icons.add_box_outlined,
                               size: 16,
-                              color: Colors.white,
+                              color: colors.textPrimary,
                             ),
                             const SizedBox(width: 6),
                             Text(
                               employee.formattedCreatedAt,
-                              style: const TextStyle(
-                                color: Colors.white,
+                              style: TextStyle(
+                                color: colors.textPrimary,
                                 fontSize: 12,
                                 fontWeight: FontWeight.w500,
                               ),
@@ -67,10 +70,10 @@ class EmployeeCard extends StatelessWidget {
                       Expanded(
                         child: Row(
                           children: [
-                            const Icon(
+                            Icon(
                               Icons.tag,
                               size: 16,
-                              color: Colors.white,
+                              color: colors.textPrimary,
                             ),
                             const SizedBox(width: 6),
                             Expanded(
@@ -78,8 +81,8 @@ class EmployeeCard extends StatelessWidget {
                                 employee.formattedCpf,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
-                                style: const TextStyle(
-                                  color: Colors.white,
+                                style: TextStyle(
+                                  color: colors.textPrimary,
                                   fontSize: 12,
                                   fontWeight: FontWeight.w500,
                                 ),
@@ -96,16 +99,16 @@ class EmployeeCard extends StatelessWidget {
                       Expanded(
                         child: Row(
                           children: [
-                            const Icon(
+                            Icon(
                               Icons.edit_outlined,
                               size: 16,
-                              color: Colors.white,
+                              color: colors.textPrimary,
                             ),
                             const SizedBox(width: 6),
                             Text(
                               employee.formattedUpdatedAt,
-                              style: const TextStyle(
-                                color: Colors.white,
+                              style: TextStyle(
+                                color: colors.textPrimary,
                                 fontSize: 12,
                                 fontWeight: FontWeight.w500,
                               ),
@@ -117,10 +120,10 @@ class EmployeeCard extends StatelessWidget {
                       Expanded(
                         child: Row(
                           children: [
-                            const Icon(
+                            Icon(
                               Icons.badge_outlined,
                               size: 16,
-                              color: Colors.white,
+                              color: colors.textPrimary,
                             ),
                             const SizedBox(width: 6),
                             Expanded(
@@ -128,8 +131,8 @@ class EmployeeCard extends StatelessWidget {
                                 employee.rolesDisplay,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
-                                style: const TextStyle(
-                                  color: Colors.white,
+                                style: TextStyle(
+                                  color: colors.textPrimary,
                                   fontSize: 12,
                                   fontWeight: FontWeight.w500,
                                 ),

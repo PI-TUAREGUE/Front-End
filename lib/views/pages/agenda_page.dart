@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/theme/app_colors.dart';
 import '../../data/repositories/auth_repository.dart';
 import '../../viewmodels/appointment_viewmodel.dart';
 import '../../viewmodels/invitation_viewmodel.dart';
@@ -78,8 +79,10 @@ class _AgendaPageState extends State<AgendaPage> with WidgetsBindingObserver {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.appColors;
+
     return Scaffold(
-      backgroundColor: const Color(0xFF000000),
+      backgroundColor: colors.background,
       body: Column(
         children: [
           ListenableBuilder(
@@ -171,13 +174,13 @@ class _AgendaPageState extends State<AgendaPage> with WidgetsBindingObserver {
                       final hours = _viewModel.hours;
 
                       if (hours.isEmpty) {
-                        return const Padding(
-                          padding: EdgeInsets.symmetric(vertical: 60),
+                        return Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 60),
                           child: Center(
                             child: Text(
                               'Nenhum agendamento para este dia.',
                               style: TextStyle(
-                                color: Colors.white54,
+                                color: colors.textMuted,
                                 fontSize: 14,
                               ),
                             ),

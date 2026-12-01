@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/theme/app_colors.dart';
 import '../../data/repositories/auth_repository.dart';
 import '../../models/employee.dart';
 import '../../viewmodels/employee_viewmodel.dart';
@@ -120,9 +121,11 @@ class _EmployeesPageState extends State<EmployeesPage> {
   }
 
   Widget _buildBlockedAccess() {
+    final colors = context.appColors;
+
     return RefreshIndicator(
-      color: const Color(0xFFFF7A00),
-      backgroundColor: const Color(0xFF141416),
+      color: colors.primary,
+      backgroundColor: colors.surface,
       onRefresh: _checkAdminRole,
       child: SingleChildScrollView(
         physics: const AlwaysScrollableScrollPhysics(
@@ -133,11 +136,11 @@ class _EmployeesPageState extends State<EmployeesPage> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             const SizedBox(height: 8),
-            const Center(
+            Center(
               child: Text(
                 'Lista de Colaboradores',
                 style: TextStyle(
-                  color: Colors.white,
+                  color: colors.textPrimary,
                   fontSize: 22,
                   fontWeight: FontWeight.bold,
                 ),
@@ -149,38 +152,38 @@ class _EmployeesPageState extends State<EmployeesPage> {
                 width: 90,
                 height: 90,
                 decoration: BoxDecoration(
-                  color: const Color(0xFF1E1E22),
+                  color: colors.surfaceElevated,
                   shape: BoxShape.circle,
                   border: Border.all(
-                    color: const Color(0xFFFF7A00),
+                    color: colors.primary,
                     width: 2,
                   ),
                 ),
-                child: const Icon(
+                child: Icon(
                   Icons.lock_person_outlined,
-                  color: Color(0xFFFF7A00),
+                  color: colors.primary,
                   size: 44,
                 ),
               ),
             ),
             const SizedBox(height: 24),
-            const Center(
+            Center(
               child: Text(
                 'Acesso Restrito',
                 style: TextStyle(
-                  color: Colors.white,
+                  color: colors.textPrimary,
                   fontSize: 22,
                   fontWeight: FontWeight.bold,
                 ),
               ),
             ),
             const SizedBox(height: 12),
-            const Center(
+            Center(
               child: Text(
                 'Esta tela é exclusiva para administradores da oficina.\n\nSeu perfil não possui permissão para visualizar colaboradores.',
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  color: Colors.white70,
+                  color: colors.textSecondary,
                   fontSize: 15,
                   height: 1.4,
                 ),
@@ -194,20 +197,22 @@ class _EmployeesPageState extends State<EmployeesPage> {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.appColors;
+
     return Scaffold(
-      backgroundColor: const Color(0xFF000000),
+      backgroundColor: colors.background,
       body: SafeArea(
         child: _isLoadingRole
-            ? const Center(
+            ? Center(
                 child: CircularProgressIndicator(
-                  color: Color(0xFFFF7A00),
+                  color: colors.primary,
                 ),
               )
             : !_isAdmin
                 ? _buildBlockedAccess()
                 : RefreshIndicator(
-          color: const Color(0xFFFF7A00),
-          backgroundColor: const Color(0xFF141416),
+          color: colors.primary,
+          backgroundColor: colors.surface,
           onRefresh: () => _viewModel.loadEmployees(),
           child: ListenableBuilder(
             listenable: _viewModel,
@@ -227,11 +232,11 @@ class _EmployeesPageState extends State<EmployeesPage> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     const SizedBox(height: 8),
-                    const Center(
+                    Center(
                       child: Text(
                         'Lista de Colaboradores',
                         style: TextStyle(
-                          color: Colors.white,
+                          color: colors.textPrimary,
                           fontSize: 22,
                           fontWeight: FontWeight.bold,
                         ),

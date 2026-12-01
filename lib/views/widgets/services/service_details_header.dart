@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/theme/app_colors.dart';
 
 class ServiceDetailsHeader extends StatelessWidget {
   final VoidCallback onBack;
@@ -10,6 +11,9 @@ class ServiceDetailsHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.appColors;
+    final isDark = context.isDarkTheme;
+
     return SizedBox(
       height: 300,
       width: double.infinity,
@@ -21,11 +25,11 @@ class ServiceDetailsHeader extends StatelessWidget {
             fit: BoxFit.cover,
             errorBuilder: (context, error, stackTrace) {
               return Container(
-                color: const Color(0xFF141416),
-                child: const Center(
+                color: colors.surface,
+                child: Center(
                   child: Icon(
                     Icons.build_circle_outlined,
-                    color: Colors.white24,
+                    color: colors.border,
                     size: 64,
                   ),
                 ),
@@ -37,12 +41,19 @@ class ServiceDetailsHeader extends StatelessWidget {
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
-                colors: const [
-                  Colors.transparent,
-                  Color(0x4D000000),
-                  Color(0xCC000000),
-                  Colors.black,
-                ],
+                colors: isDark
+                    ? [
+                        Colors.transparent,
+                        const Color(0x4D000000),
+                        const Color(0xCC000000),
+                        colors.background,
+                      ]
+                    : [
+                        const Color(0x66000000),
+                        const Color(0x1A000000),
+                        colors.background.withValues(alpha: 0.8),
+                        colors.background,
+                      ],
                 stops: const [0.0, 0.45, 0.8, 1.0],
               ),
             ),

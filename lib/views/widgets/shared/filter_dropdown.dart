@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/theme/app_colors.dart';
 
 class FilterDropdownOption<T> {
   final T value;
@@ -32,12 +33,14 @@ class FilterDropdown<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.appColors;
+
     return Row(
       children: [
         Text(
           prefixText,
-          style: const TextStyle(
-            color: Colors.white70,
+          style: TextStyle(
+            color: colors.textSecondary,
             fontSize: 13,
           ),
         ),
@@ -45,9 +48,10 @@ class FilterDropdown<T> extends StatelessWidget {
         PopupMenuButton<T>(
           initialValue: selectedValue,
           onSelected: onSelected,
-          color: const Color(0xFF28282B),
+          color: colors.card,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
+            side: BorderSide(color: colors.cardBorder),
           ),
           itemBuilder: (context) {
             return options.map((opt) {
@@ -57,7 +61,7 @@ class FilterDropdown<T> extends StatelessWidget {
                 child: Text(
                   opt.label,
                   style: TextStyle(
-                    color: isCurrent ? const Color(0xFFFF7A00) : Colors.white,
+                    color: isCurrent ? colors.primary : colors.textPrimary,
                     fontWeight: isCurrent ? FontWeight.bold : FontWeight.normal,
                   ),
                 ),
@@ -70,10 +74,10 @@ class FilterDropdown<T> extends StatelessWidget {
               vertical: 6,
             ),
             decoration: BoxDecoration(
-              color: const Color(0xFF1A1A1E),
+              color: colors.filterFill,
               borderRadius: BorderRadius.circular(16),
               border: Border.all(
-                color: Colors.white24,
+                color: colors.border,
                 width: 1,
               ),
             ),
@@ -82,16 +86,16 @@ class FilterDropdown<T> extends StatelessWidget {
               children: [
                 Text(
                   _currentLabel,
-                  style: const TextStyle(
-                    color: Colors.white,
+                  style: TextStyle(
+                    color: colors.textPrimary,
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
                 const SizedBox(width: 4),
-                const Icon(
+                Icon(
                   Icons.keyboard_arrow_down,
-                  color: Colors.white70,
+                  color: colors.textSecondary,
                   size: 16,
                 ),
               ],

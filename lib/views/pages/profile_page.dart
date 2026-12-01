@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import '../../core/theme/app_colors.dart';
+import '../../core/theme/theme_controller.dart';
 import '../../data/repositories/auth_repository.dart';
 import '../../data/repositories/employee_repository.dart';
 import '../../models/employee.dart';
@@ -58,48 +60,51 @@ class _ProfilePageState extends State<ProfilePage> {
   Future<void> _handleLogout() async {
     final confirm = await showDialog<bool>(
       context: context,
-      builder: (ctx) => AlertDialog(
-        backgroundColor: const Color(0xFF1E1E22),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-        ),
-        title: const Text(
-          'Sair da conta',
-          style: TextStyle(
-            color: Colors.white,
-            fontWeight: FontWeight.bold,
+      builder: (ctx) {
+        final colors = ctx.appColors;
+        return AlertDialog(
+          backgroundColor: colors.surfaceElevated,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
           ),
-        ),
-        content: const Text(
-          'Deseja realmente sair da sua conta?',
-          style: TextStyle(color: Colors.white70),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(ctx).pop(false),
-            child: const Text(
-              'Cancelar',
-              style: TextStyle(color: Colors.white54),
+          title: Text(
+            'Sair da conta',
+            style: TextStyle(
+              color: colors.textPrimary,
+              fontWeight: FontWeight.bold,
             ),
           ),
-          ElevatedButton(
-            onPressed: () => Navigator.of(ctx).pop(true),
-            style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFFFF7A00),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(8),
+          content: Text(
+            'Deseja realmente sair da sua conta?',
+            style: TextStyle(color: colors.textSecondary),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(ctx).pop(false),
+              child: Text(
+                'Cancelar',
+                style: TextStyle(color: colors.textMuted),
               ),
             ),
-            child: const Text(
-              'Sair',
-              style: TextStyle(
-                color: Colors.white,
-                fontWeight: FontWeight.bold,
+            ElevatedButton(
+              onPressed: () => Navigator.of(ctx).pop(true),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: colors.primary,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8),
+                ),
+              ),
+              child: const Text(
+                'Sair',
+                style: TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
             ),
-          ),
-        ],
-      ),
+          ],
+        );
+      },
     );
 
     if (confirm != true || !mounted) return;
@@ -116,62 +121,66 @@ class _ProfilePageState extends State<ProfilePage> {
   Future<void> _pickAndUploadAvatar() async {
     if (_employee == null || _isUploadingAvatar) return;
 
+    final colors = context.appColors;
     final source = await showModalBottomSheet<ImageSource>(
       context: context,
-      backgroundColor: const Color(0xFF1E1E22),
+      backgroundColor: colors.surfaceElevated,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
-      builder: (ctx) => SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 16),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Container(
-                width: 40,
-                height: 4,
-                margin: const EdgeInsets.only(bottom: 20),
-                decoration: BoxDecoration(
-                  color: Colors.white24,
-                  borderRadius: BorderRadius.circular(2),
+      builder: (ctx) {
+        final sheetColors = ctx.appColors;
+        return SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 16),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  width: 40,
+                  height: 4,
+                  margin: const EdgeInsets.only(bottom: 20),
+                  decoration: BoxDecoration(
+                    color: sheetColors.dragHandle,
+                    borderRadius: BorderRadius.circular(2),
+                  ),
                 ),
-              ),
-              const Text(
-                'Alterar foto de perfil',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
+                Text(
+                  'Alterar foto de perfil',
+                  style: TextStyle(
+                    color: sheetColors.textPrimary,
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
-              ),
-              const SizedBox(height: 20),
-              ListTile(
-                leading: const Icon(
-                  Icons.camera_alt_outlined,
-                  color: Color(0xFFFF7A00),
+                const SizedBox(height: 20),
+                ListTile(
+                  leading: Icon(
+                    Icons.camera_alt_outlined,
+                    color: sheetColors.primary,
+                  ),
+                  title: Text(
+                    'Tirar foto',
+                    style: TextStyle(color: sheetColors.textPrimary),
+                  ),
+                  onTap: () => Navigator.of(ctx).pop(ImageSource.camera),
                 ),
-                title: const Text(
-                  'Tirar foto',
-                  style: TextStyle(color: Colors.white),
+                ListTile(
+                  leading: Icon(
+                    Icons.photo_library_outlined,
+                    color: sheetColors.primary,
+                  ),
+                  title: Text(
+                    'Escolher da galeria',
+                    style: TextStyle(color: sheetColors.textPrimary),
+                  ),
+                  onTap: () => Navigator.of(ctx).pop(ImageSource.gallery),
                 ),
-                onTap: () => Navigator.of(ctx).pop(ImageSource.camera),
-              ),
-              ListTile(
-                leading: const Icon(
-                  Icons.photo_library_outlined,
-                  color: Color(0xFFFF7A00),
-                ),
-                title: const Text(
-                  'Escolher da galeria',
-                  style: TextStyle(color: Colors.white),
-                ),
-                onTap: () => Navigator.of(ctx).pop(ImageSource.gallery),
-              ),
-            ],
+              ],
+            ),
           ),
-        ),
-      ),
+        );
+      },
     );
 
     if (source == null || !mounted) return;
@@ -227,6 +236,7 @@ class _ProfilePageState extends State<ProfilePage> {
   }
 
   Widget _buildAvatar(Employee employee) {
+    final colors = context.appColors;
     final avatarUrl = employee.fullAvatarUrl;
 
     return Center(
@@ -239,7 +249,7 @@ class _ProfilePageState extends State<ProfilePage> {
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               border: Border.all(
-                color: const Color(0xFF28282B),
+                color: colors.borderStrong,
                 width: 3,
               ),
             ),
@@ -263,9 +273,9 @@ class _ProfilePageState extends State<ProfilePage> {
                 shape: BoxShape.circle,
                 color: Colors.black.withValues(alpha: 0.6),
               ),
-              child: const Center(
+              child: Center(
                 child: CircularProgressIndicator(
-                  color: Color(0xFFFF7A00),
+                  color: colors.primary,
                   strokeWidth: 3,
                 ),
               ),
@@ -279,15 +289,15 @@ class _ProfilePageState extends State<ProfilePage> {
                 width: 38,
                 height: 38,
                 decoration: BoxDecoration(
-                  color: const Color(0xFFFF7A00),
+                  color: colors.primary,
                   shape: BoxShape.circle,
                   border: Border.all(
-                    color: const Color(0xFF141416),
+                    color: colors.background,
                     width: 3,
                   ),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.4),
+                      color: Colors.black.withValues(alpha: 0.3),
                       blurRadius: 6,
                       offset: const Offset(0, 2),
                     ),
@@ -307,24 +317,26 @@ class _ProfilePageState extends State<ProfilePage> {
   }
 
   Widget _buildFallbackAvatar() {
+    final colors = context.appColors;
     return Container(
-      color: const Color(0xFF1E1E22),
-      child: const Icon(
+      color: colors.surfaceElevated,
+      child: Icon(
         Icons.person,
         size: 64,
-        color: Color(0xFFFF7A00),
+        color: colors.primary,
       ),
     );
   }
 
   Widget _buildInfoRow({required String label, required String value}) {
+    final colors = context.appColors;
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Text(
           label,
-          style: const TextStyle(
-            color: Colors.white60,
+          style: TextStyle(
+            color: colors.textLabel,
             fontSize: 14,
           ),
         ),
@@ -333,8 +345,8 @@ class _ProfilePageState extends State<ProfilePage> {
           child: Text(
             value,
             textAlign: TextAlign.end,
-            style: const TextStyle(
-              color: Colors.white,
+            style: TextStyle(
+              color: colors.textPrimary,
               fontSize: 15,
               fontWeight: FontWeight.w600,
             ),
@@ -345,14 +357,15 @@ class _ProfilePageState extends State<ProfilePage> {
   }
 
   Widget _buildRolesRow(List<EmployeeRole> roles) {
+    final colors = context.appColors;
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        const Text(
+        Text(
           'Cargos',
           style: TextStyle(
-            color: Colors.white60,
+            color: colors.textLabel,
             fontSize: 14,
           ),
         ),
@@ -369,7 +382,7 @@ class _ProfilePageState extends State<ProfilePage> {
                   vertical: 4,
                 ),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFFF7A00),
+                  color: colors.primary,
                   borderRadius: BorderRadius.circular(6),
                 ),
                 child: Text(
@@ -389,16 +402,17 @@ class _ProfilePageState extends State<ProfilePage> {
   }
 
   Widget _buildStatusRow(EmployeeStatus status) {
+    final colors = context.appColors;
     final isActive = status == EmployeeStatus.active;
-    final statusColor = isActive ? const Color(0xFF2EBD59) : const Color(0xFFFF7A00);
+    final statusColor = isActive ? const Color(0xFF2EBD59) : colors.primary;
 
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        const Text(
+        Text(
           'Status',
           style: TextStyle(
-            color: Colors.white60,
+            color: colors.textLabel,
             fontSize: 14,
           ),
         ),
@@ -424,14 +438,125 @@ class _ProfilePageState extends State<ProfilePage> {
     );
   }
 
+  Widget _buildThemeSelectorCard() {
+    final colors = context.appColors;
+
+    return ValueListenableBuilder<ThemeMode>(
+      valueListenable: ThemeController.instance,
+      builder: (context, currentMode, _) {
+        return Container(
+          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+          decoration: BoxDecoration(
+            color: colors.surfaceElevated,
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: colors.cardBorder),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Icon(
+                    Icons.palette_outlined,
+                    color: colors.primary,
+                    size: 18,
+                  ),
+                  const SizedBox(width: 8),
+                  Text(
+                    'Aparência',
+                    style: TextStyle(
+                      color: colors.textPrimary,
+                      fontSize: 15,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 14),
+              Row(
+                children: [
+                  _buildThemeOption(
+                    mode: ThemeMode.dark,
+                    currentMode: currentMode,
+                    label: 'Escuro',
+                    icon: Icons.dark_mode_outlined,
+                  ),
+                  const SizedBox(width: 8),
+                  _buildThemeOption(
+                    mode: ThemeMode.light,
+                    currentMode: currentMode,
+                    label: 'Claro',
+                    icon: Icons.light_mode_outlined,
+                  ),
+                  const SizedBox(width: 8),
+                  _buildThemeOption(
+                    mode: ThemeMode.system,
+                    currentMode: currentMode,
+                    label: 'Sistema',
+                    icon: Icons.brightness_auto_outlined,
+                  ),
+                ],
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _buildThemeOption({
+    required ThemeMode mode,
+    required ThemeMode currentMode,
+    required String label,
+    required IconData icon,
+  }) {
+    final colors = context.appColors;
+    final isSelected = mode == currentMode;
+
+    return Expanded(
+      child: GestureDetector(
+        onTap: () => ThemeController.instance.setThemeMode(mode),
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 200),
+          padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 6),
+          decoration: BoxDecoration(
+            color: isSelected ? colors.primary : colors.cardMuted,
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                icon,
+                size: 18,
+                color: isSelected ? Colors.white : colors.textSecondary,
+              ),
+              const SizedBox(height: 4),
+              Text(
+                label,
+                style: TextStyle(
+                  color: isSelected ? Colors.white : colors.textPrimary,
+                  fontSize: 12,
+                  fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    final colors = context.appColors;
+
     return Scaffold(
-      backgroundColor: const Color(0xFF000000),
+      backgroundColor: colors.background,
       body: SafeArea(
         child: RefreshIndicator(
-          color: const Color(0xFFFF7A00),
-          backgroundColor: const Color(0xFF141416),
+          color: colors.primary,
+          backgroundColor: colors.surface,
           onRefresh: _loadUserProfile,
           child: SingleChildScrollView(
             physics: const AlwaysScrollableScrollPhysics(
@@ -445,11 +570,11 @@ class _ProfilePageState extends State<ProfilePage> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 const SizedBox(height: 8),
-                const Center(
+                Center(
                   child: Text(
                     'Meu Perfil',
                     style: TextStyle(
-                      color: Colors.white,
+                      color: colors.textPrimary,
                       fontSize: 22,
                       fontWeight: FontWeight.bold,
                     ),
@@ -457,11 +582,11 @@ class _ProfilePageState extends State<ProfilePage> {
                 ),
                 const SizedBox(height: 28),
                 if (_isLoading) ...[
-                  const Center(
+                  Center(
                     child: Padding(
-                      padding: EdgeInsets.symmetric(vertical: 60),
+                      padding: const EdgeInsets.symmetric(vertical: 60),
                       child: CircularProgressIndicator(
-                        color: Color(0xFFFF7A00),
+                        color: colors.primary,
                       ),
                     ),
                   ),
@@ -480,13 +605,13 @@ class _ProfilePageState extends State<ProfilePage> {
                           Text(
                             _errorMessage!,
                             textAlign: TextAlign.center,
-                            style: const TextStyle(color: Colors.white70),
+                            style: TextStyle(color: colors.textSecondary),
                           ),
                           const SizedBox(height: 16),
                           ElevatedButton(
                             onPressed: _loadUserProfile,
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: const Color(0xFFFF7A00),
+                              backgroundColor: colors.primary,
                             ),
                             child: const Text(
                               'Tentar novamente',
@@ -508,8 +633,9 @@ class _ProfilePageState extends State<ProfilePage> {
                       vertical: 14,
                     ),
                     decoration: BoxDecoration(
-                      color: const Color(0xFF1E1E22),
+                      color: colors.surfaceElevated,
                       borderRadius: BorderRadius.circular(16),
+                      border: Border.all(color: colors.cardBorder),
                     ),
                     child: Column(
                       children: [
@@ -517,8 +643,8 @@ class _ProfilePageState extends State<ProfilePage> {
                           label: 'Nome',
                           value: _employee!.name,
                         ),
-                        const Divider(
-                          color: Colors.white12,
+                        Divider(
+                          color: colors.divider,
                           height: 26,
                           thickness: 1,
                         ),
@@ -526,8 +652,8 @@ class _ProfilePageState extends State<ProfilePage> {
                           label: 'Email',
                           value: _employee!.email,
                         ),
-                        const Divider(
-                          color: Colors.white12,
+                        Divider(
+                          color: colors.divider,
                           height: 26,
                           thickness: 1,
                         ),
@@ -535,14 +661,14 @@ class _ProfilePageState extends State<ProfilePage> {
                           label: 'CPF',
                           value: _employee!.formattedCpf,
                         ),
-                        const Divider(
-                          color: Colors.white12,
+                        Divider(
+                          color: colors.divider,
                           height: 26,
                           thickness: 1,
                         ),
                         _buildRolesRow(_employee!.roles),
-                        const Divider(
-                          color: Colors.white12,
+                        Divider(
+                          color: colors.divider,
                           height: 26,
                           thickness: 1,
                         ),
@@ -550,13 +676,15 @@ class _ProfilePageState extends State<ProfilePage> {
                       ],
                     ),
                   ),
-                  const SizedBox(height: 36),
+                  const SizedBox(height: 20),
+                  _buildThemeSelectorCard(),
+                  const SizedBox(height: 32),
                   Center(
                     child: OutlinedButton(
                       onPressed: _handleLogout,
                       style: OutlinedButton.styleFrom(
-                        side: const BorderSide(
-                          color: Color(0xFF333336),
+                        side: BorderSide(
+                          color: colors.borderStrong,
                           width: 1.5,
                         ),
                         shape: RoundedRectangleBorder(
@@ -566,21 +694,21 @@ class _ProfilePageState extends State<ProfilePage> {
                           horizontal: 32,
                           vertical: 14,
                         ),
-                        backgroundColor: const Color(0xFF141416),
+                        backgroundColor: colors.surface,
                       ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
-                        children: const [
+                        children: [
                           Icon(
                             Icons.logout_rounded,
-                            color: Colors.white,
+                            color: colors.textPrimary,
                             size: 20,
                           ),
-                          SizedBox(width: 10),
+                          const SizedBox(width: 10),
                           Text(
                             'Sair da conta',
                             style: TextStyle(
-                              color: Colors.white,
+                              color: colors.textPrimary,
                               fontSize: 16,
                               fontWeight: FontWeight.w500,
                             ),
