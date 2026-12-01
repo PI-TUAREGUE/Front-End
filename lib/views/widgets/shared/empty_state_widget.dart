@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/theme/app_colors.dart';
 
 class EmptyStateWidget extends StatelessWidget {
   final IconData icon;
@@ -12,6 +13,8 @@ class EmptyStateWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.appColors;
+
     return Center(
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 50),
@@ -20,13 +23,13 @@ class EmptyStateWidget extends StatelessWidget {
             Icon(
               icon,
               size: 48,
-              color: Colors.white30,
+              color: colors.textHint,
             ),
             const SizedBox(height: 12),
             Text(
               message,
-              style: const TextStyle(
-                color: Colors.white70,
+              style: TextStyle(
+                color: colors.textSecondary,
                 fontSize: 15,
               ),
             ),

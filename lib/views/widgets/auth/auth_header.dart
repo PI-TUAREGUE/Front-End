@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../../../core/theme/app_colors.dart';
 
 class AuthHeader extends StatelessWidget {
   const AuthHeader({super.key});
@@ -7,6 +8,8 @@ class AuthHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final screenHeight = MediaQuery.sizeOf(context).height;
+    final colors = context.appColors;
+    final isDark = context.isDarkTheme;
 
     return SizedBox(
       height: screenHeight * 0.38,
@@ -23,11 +26,17 @@ class AuthHeader extends StatelessWidget {
               gradient: LinearGradient(
                 begin: Alignment.bottomCenter,
                 end: Alignment.topCenter,
-                colors: [
-                  const Color(0xFF000000),
-                  const Color(0xFF000000).withValues(alpha: 0.85),
-                  Colors.transparent,
-                ],
+                colors: isDark
+                    ? [
+                        colors.background,
+                        colors.background.withValues(alpha: 0.85),
+                        Colors.transparent,
+                      ]
+                    : [
+                        colors.background,
+                        colors.background.withValues(alpha: 0.65),
+                        Colors.black.withValues(alpha: 0.35),
+                      ],
                 stops: const [0.0, 0.45, 1.0],
               ),
             ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/theme/app_colors.dart';
 import '../../../models/employee.dart';
 
 class TeamAvatarStack extends StatelessWidget {
@@ -15,6 +16,7 @@ class TeamAvatarStack extends StatelessWidget {
   Widget build(BuildContext context) {
     if (employees.isEmpty) return const SizedBox.shrink();
 
+    final colors = context.appColors;
     final visibleCount = employees.length > maxVisible ? maxVisible : employees.length;
     final remainingCount = employees.length - maxVisible;
     final stackWidth = 24.0 + (visibleCount - 1) * 14.0;
@@ -30,7 +32,7 @@ class TeamAvatarStack extends StatelessWidget {
               for (int i = 0; i < visibleCount; i++)
                 Positioned(
                   left: i * 14.0,
-                  child: _buildAvatar(employees[i]),
+                  child: _buildAvatar(employees[i], colors),
                 ),
             ],
           ),
@@ -40,13 +42,13 @@ class TeamAvatarStack extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
             decoration: BoxDecoration(
-              color: Colors.white10,
+              color: colors.badgeOverlayBg,
               borderRadius: BorderRadius.circular(10),
             ),
             child: Text(
               '+$remainingCount',
-              style: const TextStyle(
-                color: Colors.white54,
+              style: TextStyle(
+                color: colors.textMuted,
                 fontSize: 11,
                 fontWeight: FontWeight.bold,
               ),
@@ -56,30 +58,30 @@ class TeamAvatarStack extends StatelessWidget {
     );
   }
 
-  Widget _buildAvatar(Employee employee) {
+  Widget _buildAvatar(Employee employee, AppColors colors) {
     return Container(
       width: 24,
       height: 24,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        border: Border.all(color: const Color(0xFF28282B), width: 2),
+        border: Border.all(color: colors.card, width: 2),
       ),
       child: ClipOval(
         child: employee.fullAvatarUrl != null
             ? Image.network(
                 employee.fullAvatarUrl!,
                 fit: BoxFit.cover,
-                errorBuilder: (_, _, _) => _buildFallbackIcon(),
+                errorBuilder: (_, _, _) => _buildFallbackIcon(colors),
               )
-            : _buildFallbackIcon(),
+            : _buildFallbackIcon(colors),
       ),
     );
   }
 
-  Widget _buildFallbackIcon() {
+  Widget _buildFallbackIcon(AppColors colors) {
     return Container(
-      color: const Color(0xFF3E3E42),
-      child: const Icon(Icons.person, size: 14, color: Colors.white70),
+      color: colors.avatarFallbackBg,
+      child: Icon(Icons.person, size: 14, color: colors.textSecondary),
     );
   }
 }
