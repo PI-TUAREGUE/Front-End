@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/theme/app_colors.dart';
 
 class DaySelectorItem extends StatelessWidget {
   final int dayNumber;
@@ -16,6 +17,15 @@ class DaySelectorItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.appColors;
+    final isDark = context.isDarkTheme;
+
+    final unselectedBg = isDark ? colors.card : colors.cardMuted;
+    final unselectedCircleBg = isDark ? colors.cardMuted : colors.surface;
+    final selectedLabelColor = isDark ? Colors.black : Colors.white;
+    final selectedCircleBg = isDark ? Colors.black : Colors.white;
+    final selectedNumberColor = isDark ? Colors.white : colors.primary;
+
     return GestureDetector(
       onTap: onTap,
       child: AnimatedContainer(
@@ -23,9 +33,7 @@ class DaySelectorItem extends StatelessWidget {
         width: 46,
         padding: const EdgeInsets.symmetric(vertical: 10),
         decoration: BoxDecoration(
-          color: isSelected
-              ? const Color(0xFFFF7A00)
-              : const Color(0xFF28282B),
+          color: isSelected ? colors.primary : unselectedBg,
           borderRadius: BorderRadius.circular(26),
         ),
         child: Column(
@@ -34,7 +42,7 @@ class DaySelectorItem extends StatelessWidget {
             Text(
               label,
               style: TextStyle(
-                color: isSelected ? Colors.black : Colors.white70,
+                color: isSelected ? selectedLabelColor : colors.textSecondary,
                 fontSize: 12,
                 fontWeight: FontWeight.bold,
               ),
@@ -45,13 +53,13 @@ class DaySelectorItem extends StatelessWidget {
               height: 34,
               alignment: Alignment.center,
               decoration: BoxDecoration(
-                color: isSelected ? Colors.black : const Color(0xFF38383C),
+                color: isSelected ? selectedCircleBg : unselectedCircleBg,
                 shape: BoxShape.circle,
               ),
               child: Text(
                 '$dayNumber',
-                style: const TextStyle(
-                  color: Colors.white,
+                style: TextStyle(
+                  color: isSelected ? selectedNumberColor : colors.textPrimary,
                   fontSize: 13,
                   fontWeight: FontWeight.bold,
                 ),

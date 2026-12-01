@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/theme/app_colors.dart';
 import '../../../models/appointment.dart';
 
 class AppointmentInfoCard extends StatelessWidget {
@@ -47,21 +48,21 @@ class AppointmentInfoCard extends StatelessWidget {
     return '${date.year}';
   }
 
-  Widget _buildUnderlinedDateItem(String text) {
+  Widget _buildUnderlinedDateItem(String text, AppColors colors) {
     return Container(
       padding: const EdgeInsets.only(bottom: 2),
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         border: Border(
           bottom: BorderSide(
-            color: Color(0xFFFF7A00),
+            color: colors.primary,
             width: 1.5,
           ),
         ),
       ),
       child: Text(
         text,
-        style: const TextStyle(
-          color: Colors.white,
+        style: TextStyle(
+          color: colors.textPrimary,
           fontSize: 13,
           fontWeight: FontWeight.bold,
         ),
@@ -70,23 +71,24 @@ class AppointmentInfoCard extends StatelessWidget {
   }
 
   Widget _buildDateRow(
-    DateTime date, {
+    DateTime date,
+    AppColors colors, {
     VoidCallback? onTap,
     bool isEditable = false,
   }) {
     final row = Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        _buildUnderlinedDateItem(_formatHour(date)),
+        _buildUnderlinedDateItem(_formatHour(date), colors),
         const SizedBox(width: 8),
-        _buildUnderlinedDateItem(_formatDayMonth(date)),
+        _buildUnderlinedDateItem(_formatDayMonth(date), colors),
         const SizedBox(width: 8),
-        _buildUnderlinedDateItem(_formatYear(date)),
+        _buildUnderlinedDateItem(_formatYear(date), colors),
         if (isEditable) ...[
           const SizedBox(width: 6),
-          const Icon(
+          Icon(
             Icons.edit_calendar_outlined,
-            color: Color(0xFFFF7A00),
+            color: colors.primary,
             size: 15,
           ),
         ],
@@ -125,14 +127,18 @@ class AppointmentInfoCard extends StatelessWidget {
     return status.label;
   }
 
-  Widget _buildInfoRow({required String label, required String value}) {
+  Widget _buildInfoRow({
+    required String label,
+    required String value,
+    required AppColors colors,
+  }) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Text(
           label,
-          style: const TextStyle(
-            color: Colors.white60,
+          style: TextStyle(
+            color: colors.textLabel,
             fontSize: 14,
           ),
         ),
@@ -141,8 +147,8 @@ class AppointmentInfoCard extends StatelessWidget {
           child: Text(
             value,
             textAlign: TextAlign.end,
-            style: const TextStyle(
-              color: Colors.white,
+            style: TextStyle(
+              color: colors.textPrimary,
               fontSize: 15,
               fontWeight: FontWeight.w600,
             ),
@@ -154,6 +160,7 @@ class AppointmentInfoCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.appColors;
     final statusColor = _getStatusColor(appointment.status);
     final statusLabel = _getStatusLabel(appointment.status);
     final createdDate = appointment.startDate;
@@ -168,89 +175,95 @@ class AppointmentInfoCard extends StatelessWidget {
         vertical: 14,
       ),
       decoration: BoxDecoration(
-        color: const Color(0xFF1E1E22),
+        color: colors.surfaceElevated,
         borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: colors.cardBorder),
       ),
       child: Column(
         children: [
           _buildInfoRow(
             label: 'Nome',
             value: appointment.client,
+            colors: colors,
           ),
-          const Divider(
-            color: Colors.white12,
+          Divider(
+            color: colors.divider,
             height: 26,
             thickness: 1,
           ),
           _buildInfoRow(
             label: 'Carro',
             value: appointment.car,
+            colors: colors,
           ),
-          const Divider(
-            color: Colors.white12,
+          Divider(
+            color: colors.divider,
             height: 26,
             thickness: 1,
           ),
           _buildInfoRow(
             label: 'Placa',
             value: appointment.plate,
+            colors: colors,
           ),
-          const Divider(
-            color: Colors.white12,
+          Divider(
+            color: colors.divider,
             height: 26,
             thickness: 1,
           ),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Text(
+              Text(
                 'Início',
                 style: TextStyle(
-                  color: Colors.white60,
+                  color: colors.textLabel,
                   fontSize: 14,
                 ),
               ),
               _buildDateRow(
                 createdDate,
+                colors,
                 onTap: onStartDateTap,
                 isEditable: canEditDates,
               ),
             ],
           ),
-          const Divider(
-            color: Colors.white12,
+          Divider(
+            color: colors.divider,
             height: 26,
             thickness: 1,
           ),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Text(
+              Text(
                 'Data prevista',
                 style: TextStyle(
-                  color: Colors.white60,
+                  color: colors.textLabel,
                   fontSize: 14,
                 ),
               ),
               _buildDateRow(
                 finishedDate,
+                colors,
                 onTap: onEndDateTap,
                 isEditable: canEditDates,
               ),
             ],
           ),
-          const Divider(
-            color: Colors.white12,
+          Divider(
+            color: colors.divider,
             height: 26,
             thickness: 1,
           ),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Text(
+              Text(
                 'Status',
                 style: TextStyle(
-                  color: Colors.white60,
+                  color: colors.textLabel,
                   fontSize: 14,
                 ),
               ),
@@ -291,14 +304,15 @@ class AppointmentInfoCard extends StatelessWidget {
               ),
             ],
           ),
-          const Divider(
-            color: Colors.white12,
+          Divider(
+            color: colors.divider,
             height: 26,
             thickness: 1,
           ),
           _buildInfoRow(
             label: 'Agendado por',
             value: scheduledBy,
+            colors: colors,
           ),
         ],
       ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/theme/app_colors.dart';
 
 class CreateAppointmentDateTimePicker extends StatelessWidget {
   final DateTime selectedDate;
@@ -18,11 +19,15 @@ class CreateAppointmentDateTimePicker extends StatelessWidget {
     required this.onEndTimeChanged,
   });
 
-  ThemeData get _pickerTheme {
-    return ThemeData.dark().copyWith(
-      colorScheme: const ColorScheme.dark(
-        primary: Color(0xFFFF7A00),
-        surface: Color(0xFF1E1E22),
+  ThemeData _pickerThemeFor(BuildContext context) {
+    final base = Theme.of(context);
+    final colors = context.appColors;
+    return base.copyWith(
+      colorScheme: base.colorScheme.copyWith(
+        primary: colors.primary,
+        onPrimary: Colors.white,
+        surface: colors.surfaceElevated,
+        onSurface: colors.textPrimary,
       ),
     );
   }
@@ -34,7 +39,7 @@ class CreateAppointmentDateTimePicker extends StatelessWidget {
       firstDate: DateTime.now().subtract(const Duration(days: 365)),
       lastDate: DateTime.now().add(const Duration(days: 365 * 5)),
       builder: (context, child) => Theme(
-        data: _pickerTheme,
+        data: _pickerThemeFor(context),
         child: child!,
       ),
     );
@@ -48,7 +53,7 @@ class CreateAppointmentDateTimePicker extends StatelessWidget {
       context: context,
       initialTime: selectedStartTime,
       builder: (context, child) => Theme(
-        data: _pickerTheme,
+        data: _pickerThemeFor(context),
         child: child!,
       ),
     );
@@ -62,7 +67,7 @@ class CreateAppointmentDateTimePicker extends StatelessWidget {
       context: context,
       initialTime: selectedEndTime,
       builder: (context, child) => Theme(
-        data: _pickerTheme,
+        data: _pickerThemeFor(context),
         child: child!,
       ),
     );
@@ -73,6 +78,7 @@ class CreateAppointmentDateTimePicker extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.appColors;
     final dayStr = selectedDate.day.toString().padLeft(2, '0');
     final monthStr = selectedDate.month.toString().padLeft(2, '0');
     final yearStr = selectedDate.year.toString();
@@ -86,10 +92,10 @@ class CreateAppointmentDateTimePicker extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
+        Text(
           'Data do Agendamento',
           style: TextStyle(
-            color: Colors.white,
+            color: colors.textPrimary,
             fontSize: 14,
             fontWeight: FontWeight.w600,
           ),
@@ -101,26 +107,26 @@ class CreateAppointmentDateTimePicker extends StatelessWidget {
             width: double.infinity,
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
             decoration: BoxDecoration(
-              color: const Color(0xFF0F0F0F),
+              color: colors.inputFill,
               borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: Colors.white24),
+              border: Border.all(color: colors.border),
             ),
             child: Row(
               children: [
-                const Icon(
+                Icon(
                   Icons.calendar_today_outlined,
-                  color: Color(0xFFFF7A00),
+                  color: colors.primary,
                   size: 18,
                 ),
                 const SizedBox(width: 12),
                 Text(
                   '$dayStr/$monthStr/$yearStr',
-                  style: const TextStyle(color: Colors.white, fontSize: 14),
+                  style: TextStyle(color: colors.textPrimary, fontSize: 14),
                 ),
                 const Spacer(),
-                const Icon(
+                Icon(
                   Icons.edit_calendar_outlined,
-                  color: Colors.white38,
+                  color: colors.iconMuted,
                   size: 18,
                 ),
               ],
@@ -134,10 +140,10 @@ class CreateAppointmentDateTimePicker extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
+                  Text(
                     'Início',
                     style: TextStyle(
-                      color: Colors.white,
+                      color: colors.textPrimary,
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
                     ),
@@ -151,23 +157,23 @@ class CreateAppointmentDateTimePicker extends StatelessWidget {
                         vertical: 14,
                       ),
                       decoration: BoxDecoration(
-                        color: const Color(0xFF0F0F0F),
+                        color: colors.inputFill,
                         borderRadius: BorderRadius.circular(20),
-                        border: Border.all(color: Colors.white24),
+                        border: Border.all(color: colors.border),
                       ),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          const Icon(
+                          Icon(
                             Icons.access_time,
-                            color: Color(0xFFFF7A00),
+                            color: colors.primary,
                             size: 18,
                           ),
                           const SizedBox(width: 8),
                           Text(
                             '$startHourStr:$startMinStr',
-                            style: const TextStyle(
-                              color: Colors.white,
+                            style: TextStyle(
+                              color: colors.textPrimary,
                               fontSize: 14,
                             ),
                           ),
@@ -183,10 +189,10 @@ class CreateAppointmentDateTimePicker extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
+                  Text(
                     'Término',
                     style: TextStyle(
-                      color: Colors.white,
+                      color: colors.textPrimary,
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
                     ),
@@ -200,23 +206,23 @@ class CreateAppointmentDateTimePicker extends StatelessWidget {
                         vertical: 14,
                       ),
                       decoration: BoxDecoration(
-                        color: const Color(0xFF0F0F0F),
+                        color: colors.inputFill,
                         borderRadius: BorderRadius.circular(20),
-                        border: Border.all(color: Colors.white24),
+                        border: Border.all(color: colors.border),
                       ),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          const Icon(
+                          Icon(
                             Icons.access_time_filled,
-                            color: Colors.white54,
+                            color: colors.textMuted,
                             size: 18,
                           ),
                           const SizedBox(width: 8),
                           Text(
                             '$endHourStr:$endMinStr',
-                            style: const TextStyle(
-                              color: Colors.white,
+                            style: TextStyle(
+                              color: colors.textPrimary,
                               fontSize: 14,
                             ),
                           ),

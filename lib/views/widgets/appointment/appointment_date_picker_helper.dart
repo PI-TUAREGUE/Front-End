@@ -1,16 +1,19 @@
 import 'package:flutter/material.dart';
+import '../../../core/theme/app_colors.dart';
 
 class AppointmentDatePickerHelper {
-  static ThemeData get _theme {
-    return ThemeData.dark().copyWith(
-      colorScheme: const ColorScheme.dark(
-        primary: Color(0xFFFF7A00),
+  static ThemeData _themeFor(BuildContext context) {
+    final base = Theme.of(context);
+    final colors = context.appColors;
+    return base.copyWith(
+      colorScheme: base.colorScheme.copyWith(
+        primary: colors.primary,
         onPrimary: Colors.white,
-        surface: Color(0xFF1E1E22),
-        onSurface: Colors.white,
+        surface: colors.surfaceElevated,
+        onSurface: colors.textPrimary,
       ),
-      dialogTheme: const DialogThemeData(
-        backgroundColor: Color(0xFF1E1E22),
+      dialogTheme: DialogThemeData(
+        backgroundColor: colors.surfaceElevated,
       ),
     );
   }
@@ -39,7 +42,7 @@ class AppointmentDatePickerHelper {
       lastDate: effectiveLastDate,
       helpText: dateHelpText,
       builder: (context, child) => Theme(
-        data: _theme,
+        data: _themeFor(context),
         child: child!,
       ),
     );
@@ -51,7 +54,7 @@ class AppointmentDatePickerHelper {
       initialTime: TimeOfDay.fromDateTime(initialDate),
       helpText: timeHelpText,
       builder: (context, child) => Theme(
-        data: _theme,
+        data: _themeFor(context),
         child: child!,
       ),
     );

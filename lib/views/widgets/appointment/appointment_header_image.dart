@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/theme/app_colors.dart';
 
 class AppointmentHeaderImage extends StatelessWidget {
   final VoidCallback? onBackPressed;
@@ -10,6 +11,9 @@ class AppointmentHeaderImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.appColors;
+    final isDark = context.isDarkTheme;
+
     return Stack(
       children: [
         ColorFiltered(
@@ -33,12 +37,19 @@ class AppointmentHeaderImage extends StatelessWidget {
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
-                colors: const [
-                  Color(0x80000000),
-                  Color(0x33000000),
-                  Color(0xD9000000),
-                  Color(0xFF000000),
-                ],
+                colors: isDark
+                    ? [
+                        const Color(0x80000000),
+                        const Color(0x33000000),
+                        const Color(0xD9000000),
+                        colors.background,
+                      ]
+                    : [
+                        const Color(0x80000000),
+                        const Color(0x1A000000),
+                        colors.background.withValues(alpha: 0.78),
+                        colors.background,
+                      ],
                 stops: const [0.0, 0.35, 0.75, 1.0],
               ),
             ),

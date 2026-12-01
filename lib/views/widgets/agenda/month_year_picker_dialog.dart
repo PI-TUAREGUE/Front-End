@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/theme/app_colors.dart';
 
 class MonthYearPickerDialog extends StatefulWidget {
   final DateTime initialDate;
@@ -25,11 +26,14 @@ class _MonthYearPickerDialogState extends State<MonthYearPickerDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.appColors;
+    final isDark = context.isDarkTheme;
+
     return Dialog(
-      backgroundColor: const Color(0xFF1E1E22),
+      backgroundColor: colors.surfaceElevated,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(24),
-        side: const BorderSide(color: Colors.white12),
+        side: BorderSide(color: colors.divider),
       ),
       insetPadding: const EdgeInsets.symmetric(horizontal: 28),
       child: Padding(
@@ -42,20 +46,20 @@ class _MonthYearPickerDialogState extends State<MonthYearPickerDialog> {
               children: [
                 IconButton(
                   onPressed: () => setState(() => _selectedYear--),
-                  icon: const Icon(Icons.chevron_left, color: Colors.white),
+                  icon: Icon(Icons.chevron_left, color: colors.textPrimary),
                   splashRadius: 20,
                 ),
                 Text(
                   '$_selectedYear',
-                  style: const TextStyle(
-                    color: Colors.white,
+                  style: TextStyle(
+                    color: colors.textPrimary,
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
                 IconButton(
                   onPressed: () => setState(() => _selectedYear++),
-                  icon: const Icon(Icons.chevron_right, color: Colors.white),
+                  icon: Icon(Icons.chevron_right, color: colors.textPrimary),
                   splashRadius: 20,
                 ),
               ],
@@ -91,14 +95,16 @@ class _MonthYearPickerDialogState extends State<MonthYearPickerDialog> {
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
                       color: isSelected
-                          ? const Color(0xFFFF7A00)
-                          : const Color(0xFF28282B),
+                          ? colors.primary
+                          : (isDark ? colors.card : colors.cardMuted),
                       borderRadius: BorderRadius.circular(14),
                     ),
                     child: Text(
                       widget.monthNames[index],
                       style: TextStyle(
-                        color: isSelected ? Colors.black : Colors.white,
+                        color: isSelected
+                            ? (isDark ? Colors.black : Colors.white)
+                            : colors.textPrimary,
                         fontWeight:
                             isSelected ? FontWeight.bold : FontWeight.w500,
                         fontSize: 13,

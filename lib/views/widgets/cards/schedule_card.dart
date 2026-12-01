@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:front_end/views/widgets/shared/team_avatar_stack.dart';
+import '../../../core/theme/app_colors.dart';
 import '../../../models/appointment.dart';
 import '../../pages/appointment_details_page.dart';
 
@@ -15,6 +16,8 @@ class ScheduleCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.appColors;
+
     return InkWell(
       borderRadius: BorderRadius.circular(16),
       onTap: () async {
@@ -32,8 +35,9 @@ class ScheduleCard extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: const Color(0xFF28282B),
+          color: colors.card,
           borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: colors.cardBorder),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -44,8 +48,8 @@ class ScheduleCard extends StatelessWidget {
                 Expanded(
                   child: Text(
                     appointment.service.first.name,
-                    style: const TextStyle(
-                      color: Colors.white,
+                    style: TextStyle(
+                      color: colors.textPrimary,
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
                     ),
@@ -53,8 +57,8 @@ class ScheduleCard extends StatelessWidget {
                 ),
                 Text(
                   appointment.formattedTime,
-                  style: const TextStyle(
-                    color: Colors.white54,
+                  style: TextStyle(
+                    color: colors.textMuted,
                     fontSize: 14,
                     fontWeight: FontWeight.w500,
                   ),
@@ -66,15 +70,15 @@ class ScheduleCard extends StatelessWidget {
 
             Row(
               children: [
-                const Icon(
+                Icon(
                   Icons.person_outline,
                   size: 16,
-                  color: Colors.white54,
+                  color: colors.textMuted,
                 ),
                 const SizedBox(width: 8),
                 Text(
                   appointment.client,
-                  style: const TextStyle(color: Colors.white70, fontSize: 13),
+                  style: TextStyle(color: colors.textSecondary, fontSize: 13),
                 ),
               ],
             ),
@@ -83,15 +87,15 @@ class ScheduleCard extends StatelessWidget {
 
             Row(
               children: [
-                const Icon(
+                Icon(
                   Icons.directions_car_outlined,
                   size: 16,
-                  color: Colors.white54,
+                  color: colors.textMuted,
                 ),
                 const SizedBox(width: 8),
                 Text(
                   appointment.car,
-                  style: const TextStyle(color: Colors.white70, fontSize: 13),
+                  style: TextStyle(color: colors.textSecondary, fontSize: 13),
                 ),
               ],
             ),

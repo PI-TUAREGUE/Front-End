@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/theme/app_colors.dart';
 import '../../../viewmodels/appointment_viewmodel.dart';
 
 class AgendaHeaderActions extends StatelessWidget {
@@ -17,14 +18,16 @@ class AgendaHeaderActions extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.appColors;
+
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        const Text(
+        Text(
           'Agendamentos',
           style: TextStyle(
-            color: Colors.white,
+            color: colors.textPrimary,
             fontSize: 22,
             fontWeight: FontWeight.bold,
           ),
@@ -34,10 +37,10 @@ class AgendaHeaderActions extends StatelessWidget {
           children: [
             PopupMenuButton<AgendaFilter>(
               initialValue: currentFilter,
-              color: const Color(0xFF1E1E22),
+              color: colors.surfaceElevated,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(16),
-                side: const BorderSide(color: Colors.white12),
+                side: BorderSide(color: colors.divider),
               ),
               onSelected: onFilterChanged,
               itemBuilder: (context) => [
@@ -47,8 +50,8 @@ class AgendaHeaderActions extends StatelessWidget {
                     'Para mim',
                     style: TextStyle(
                       color: currentFilter == AgendaFilter.forMe
-                          ? const Color(0xFFFF7A00)
-                          : Colors.white,
+                          ? colors.primary
+                          : colors.textPrimary,
                       fontWeight: currentFilter == AgendaFilter.forMe
                           ? FontWeight.bold
                           : FontWeight.normal,
@@ -61,8 +64,8 @@ class AgendaHeaderActions extends StatelessWidget {
                     'Todos',
                     style: TextStyle(
                       color: currentFilter == AgendaFilter.all
-                          ? const Color(0xFFFF7A00)
-                          : Colors.white,
+                          ? colors.primary
+                          : colors.textPrimary,
                       fontWeight: currentFilter == AgendaFilter.all
                           ? FontWeight.bold
                           : FontWeight.normal,
@@ -76,8 +79,9 @@ class AgendaHeaderActions extends StatelessWidget {
                   vertical: 8,
                 ),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF28282B),
+                  color: colors.card,
                   borderRadius: BorderRadius.circular(20),
+                  border: Border.all(color: colors.cardBorder),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
@@ -86,16 +90,16 @@ class AgendaHeaderActions extends StatelessWidget {
                       currentFilter == AgendaFilter.forMe
                           ? 'Para mim'
                           : 'Todos',
-                      style: const TextStyle(
-                        color: Colors.white,
+                      style: TextStyle(
+                        color: colors.textPrimary,
                         fontSize: 13,
                         fontWeight: FontWeight.w500,
                       ),
                     ),
                     const SizedBox(width: 4),
-                    const Icon(
+                    Icon(
                       Icons.keyboard_arrow_down,
-                      color: Colors.white70,
+                      color: colors.textSecondary,
                       size: 18,
                     ),
                   ],
@@ -111,13 +115,14 @@ class AgendaHeaderActions extends StatelessWidget {
                   Container(
                     width: 38,
                     height: 38,
-                    decoration: const BoxDecoration(
-                      color: Color(0xFF28282B),
+                    decoration: BoxDecoration(
+                      color: colors.card,
                       shape: BoxShape.circle,
+                      border: Border.all(color: colors.cardBorder),
                     ),
-                    child: const Icon(
+                    child: Icon(
                       Icons.notifications_none_rounded,
-                      color: Colors.white,
+                      color: colors.textPrimary,
                       size: 20,
                     ),
                   ),
@@ -129,10 +134,10 @@ class AgendaHeaderActions extends StatelessWidget {
                         width: 10,
                         height: 10,
                         decoration: BoxDecoration(
-                          color: Colors.white,
+                          color: colors.primary,
                           shape: BoxShape.circle,
                           border: Border.all(
-                            color: const Color(0xFF28282B),
+                            color: colors.card,
                             width: 1.5,
                           ),
                         ),

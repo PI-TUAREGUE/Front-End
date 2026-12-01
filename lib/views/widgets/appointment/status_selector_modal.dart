@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/theme/app_colors.dart';
 import '../../../models/appointment.dart';
 
 class StatusSelectorModal extends StatelessWidget {
@@ -15,7 +16,7 @@ class StatusSelectorModal extends StatelessWidget {
   ) {
     return showModalBottomSheet<SchedulingStatus>(
       context: context,
-      backgroundColor: const Color(0xFF1E1E22),
+      backgroundColor: context.appColors.surfaceElevated,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -44,6 +45,8 @@ class StatusSelectorModal extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.appColors;
+
     return SafeArea(
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 16),
@@ -56,16 +59,16 @@ class StatusSelectorModal extends StatelessWidget {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Text(
+                  Text(
                     'Alterar Status',
                     style: TextStyle(
-                      color: Colors.white,
+                      color: colors.textPrimary,
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
                   IconButton(
-                    icon: const Icon(Icons.close, color: Colors.white60),
+                    icon: Icon(Icons.close, color: colors.textLabel),
                     onPressed: () => Navigator.of(context).pop(),
                   ),
                 ],
@@ -88,11 +91,11 @@ class StatusSelectorModal extends StatelessWidget {
                   margin: const EdgeInsets.only(bottom: 8),
                   decoration: BoxDecoration(
                     color: isCurrent
-                        ? const Color(0xFF28282D)
+                        ? colors.cardSelected
                         : Colors.transparent,
                     borderRadius: BorderRadius.circular(12),
                     border: Border.all(
-                      color: isCurrent ? color : Colors.white10,
+                      color: isCurrent ? color : colors.divider,
                       width: isCurrent ? 1.5 : 1,
                     ),
                   ),
@@ -111,7 +114,9 @@ class StatusSelectorModal extends StatelessWidget {
                         child: Text(
                           label,
                           style: TextStyle(
-                            color: isCurrent ? Colors.white : Colors.white70,
+                            color: isCurrent
+                                ? colors.textPrimary
+                                : colors.textSecondary,
                             fontSize: 15,
                             fontWeight: isCurrent
                                 ? FontWeight.bold

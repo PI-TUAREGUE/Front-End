@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/theme/app_colors.dart';
 import 'day_selector_item.dart';
 import 'month_year_picker_dialog.dart';
 
@@ -193,15 +194,19 @@ class _DaySelectorBarState extends State<DaySelectorBar>
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.appColors;
     final currentYear = widget.selectedDate.year;
     final currentMonth = widget.selectedDate.month;
 
     return Container(
-      decoration: const BoxDecoration(
-        color: Color(0xFF141416),
-        borderRadius: BorderRadius.only(
+      decoration: BoxDecoration(
+        color: colors.surface,
+        borderRadius: const BorderRadius.only(
           bottomLeft: Radius.circular(24),
           bottomRight: Radius.circular(24),
+        ),
+        border: Border(
+          bottom: BorderSide(color: colors.cardBorder),
         ),
       ),
       child: SafeArea(
@@ -221,7 +226,7 @@ class _DaySelectorBarState extends State<DaySelectorBar>
                         vertical: 8,
                       ),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFFF7A00),
+                        color: colors.primary,
                         borderRadius: BorderRadius.circular(20),
                       ),
                       child: const Row(
@@ -253,30 +258,30 @@ class _DaySelectorBarState extends State<DaySelectorBar>
                         vertical: 8,
                       ),
                       decoration: BoxDecoration(
-                        color: const Color(0xFF28282B),
+                        color: colors.cardMuted,
                         borderRadius: BorderRadius.circular(20),
                       ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          const Icon(
+                          Icon(
                             Icons.calendar_today_outlined,
-                            color: Colors.white70,
+                            color: colors.textSecondary,
                             size: 16,
                           ),
                           const SizedBox(width: 8),
                           Text(
                             '${_shortMonthNames[currentMonth - 1]} $currentYear',
-                            style: const TextStyle(
-                              color: Colors.white,
+                            style: TextStyle(
+                              color: colors.textPrimary,
                               fontSize: 13,
                               fontWeight: FontWeight.w500,
                             ),
                           ),
                           const SizedBox(width: 4),
-                          const Icon(
+                          Icon(
                             Icons.keyboard_arrow_down,
-                            color: Colors.white70,
+                            color: colors.textSecondary,
                             size: 18,
                           ),
                         ],
