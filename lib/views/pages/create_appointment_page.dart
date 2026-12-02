@@ -42,7 +42,27 @@ class _CreateAppointmentPageState extends State<CreateAppointmentPage> {
   @override
   void initState() {
     super.initState();
-    _selectedDate = widget.initialDate ?? DateTime.now();
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final initial = widget.initialDate ?? now;
+    _selectedDate = initial.isBefore(today) ? today : initial;
+
+    final isToday = _selectedDate.year == now.year &&
+        _selectedDate.month == now.month &&
+        _selectedDate.day == now.day;
+    if (isToday && now.hour >= 9) {
+      if (now.hour < 22) {
+        _selectedStartTime = TimeOfDay(hour: now.hour + 1, minute: 0);
+        _selectedEndTime = TimeOfDay(hour: now.hour + 2, minute: 0);
+      } else {
+        _selectedStartTime = TimeOfDay(
+          hour: now.hour,
+          minute: (now.minute + 1).clamp(0, 59),
+        );
+        _selectedEndTime = const TimeOfDay(hour: 23, minute: 59);
+      }
+    }
+
     _appointmentViewModel = AppointmentViewModel();
     _serviceViewModel = ServiceViewModel();
     _employeeViewModel = EmployeeViewModel();
@@ -127,6 +147,16 @@ class _CreateAppointmentPageState extends State<CreateAppointmentPage> {
       _selectedEndTime.hour,
       _selectedEndTime.minute,
     );
+
+    if (startDateTime.isBefore(DateTime.now())) {
+      _showMessage('Não é possível agendar para uma data ou horário no passado.');
+      return;
+    }
+
+    if (!endDateTime.isAfter(startDateTime)) {
+      _showMessage('O horário de término deve ser posterior ao início.');
+      return;
+    }
 
     final success = await _appointmentViewModel.createAppointment(
       client: client,

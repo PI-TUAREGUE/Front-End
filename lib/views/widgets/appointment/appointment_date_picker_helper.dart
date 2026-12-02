@@ -75,14 +75,31 @@ class AppointmentDatePickerHelper {
     required DateTime currentStartDate,
     DateTime? currentEndDate,
   }) async {
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+
     final newStart = await pickDateTime(
       context: context,
-      initialDate: currentStartDate,
+      initialDate: currentStartDate.isBefore(now) ? now : currentStartDate,
+      firstDate: today,
       dateHelpText: 'SELECIONE A NOVA DATA DE INÍCIO',
       timeHelpText: 'SELECIONE O NOVO HORÁRIO DE INÍCIO',
     );
 
     if (newStart == null || !context.mounted) return null;
+
+    if (newStart.isBefore(DateTime.now())) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          backgroundColor: Color(0xFFDC2626),
+          content: Text(
+            'Não é possível reagendar para uma data ou horário no passado.',
+          ),
+          duration: Duration(seconds: 3),
+        ),
+      );
+      return null;
+    }
 
     final currentDuration = currentEndDate != null &&
             currentEndDate.isAfter(currentStartDate)
@@ -93,7 +110,7 @@ class AppointmentDatePickerHelper {
     final newEnd = await pickDateTime(
       context: context,
       initialDate: defaultEndDate,
-      firstDate: newStart,
+      firstDate: DateTime(newStart.year, newStart.month, newStart.day),
       dateHelpText: 'SELECIONE A NOVA DATA PREVISTA DE TÉRMINO',
       timeHelpText: 'SELECIONE O NOVO HORÁRIO PREVISTO DE TÉRMINO',
     );
@@ -122,16 +139,38 @@ class AppointmentDatePickerHelper {
     required DateTime currentStartDate,
     DateTime? currentEndDate,
   }) async {
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final startDay = DateTime(
+      currentStartDate.year,
+      currentStartDate.month,
+      currentStartDate.day,
+    );
+    final minDay = startDay.isAfter(today) ? startDay : today;
     final initialDate = currentEndDate ?? currentStartDate;
+
     final newEnd = await pickDateTime(
       context: context,
-      initialDate: initialDate,
-      firstDate: currentStartDate,
+      initialDate: initialDate.isBefore(now) ? now : initialDate,
+      firstDate: minDay,
       dateHelpText: 'SELECIONE A NOVA DATA PREVISTA DE TÉRMINO',
       timeHelpText: 'SELECIONE O NOVO HORÁRIO PREVISTO DE TÉRMINO',
     );
 
     if (newEnd == null) return null;
+
+    if (newEnd.isBefore(DateTime.now())) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            backgroundColor: Color(0xFFDC2626),
+            content: Text('A data prevista de término não pode estar no passado.'),
+            duration: Duration(seconds: 3),
+          ),
+        );
+      }
+      return null;
+    }
 
     if (!newEnd.isAfter(currentStartDate)) {
       if (context.mounted) {

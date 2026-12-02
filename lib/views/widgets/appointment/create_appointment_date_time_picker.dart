@@ -33,10 +33,14 @@ class CreateAppointmentDateTimePicker extends StatelessWidget {
   }
 
   Future<void> _pickDate(BuildContext context) async {
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final safeInitialDate = selectedDate.isBefore(today) ? today : selectedDate;
+
     final picked = await showDatePicker(
       context: context,
-      initialDate: selectedDate,
-      firstDate: DateTime.now().subtract(const Duration(days: 365)),
+      initialDate: safeInitialDate,
+      firstDate: today,
       lastDate: DateTime.now().add(const Duration(days: 365 * 5)),
       builder: (context, child) => Theme(
         data: _pickerThemeFor(context),
