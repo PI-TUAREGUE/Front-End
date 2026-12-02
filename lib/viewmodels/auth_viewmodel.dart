@@ -6,11 +6,22 @@ class AuthViewModel extends ChangeNotifier {
 
   bool _isLoading = false;
   bool _isAuthenticated = false;
+  bool _isAdmin = false;
   String? _errorMessage;
 
   bool get isLoading => _isLoading;
   bool get isAuthenticated => _isAuthenticated;
+  bool get isAdmin => _isAdmin;
   String? get errorMessage => _errorMessage;
+
+  Future<void> loadAdminRole() async {
+    try {
+      _isAdmin = await _repository.isCurrentUserAdmin();
+    } catch (_) {
+      _isAdmin = false;
+    }
+    notifyListeners();
+  }
 
   Future<void> checkAuthStatus() async {
     _setLoading(true);
