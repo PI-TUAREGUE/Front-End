@@ -34,12 +34,23 @@ class ServiceViewModel extends ChangeNotifier {
     required String name,
     String? avatarUrl,
   }) async {
+    final normalizedName = name.trim();
+    final alreadyExists = _services.any(
+      (s) => s.name.trim().toLowerCase() == normalizedName.toLowerCase(),
+    );
+
+    if (alreadyExists) {
+      _errorMessage = 'Já existe um serviço cadastrado com esse nome.';
+      notifyListeners();
+      return false;
+    }
+
     _setLoading(true);
     _clearError();
 
     try {
       final newService = await _repository.createService(
-        name: name,
+        name: normalizedName,
         avatarUrl: avatarUrl,
       );
       _services.add(newService);
